@@ -1,0 +1,369 @@
+{
+  "format": 1,
+  "version": 2026122702,
+  "start": ["welcome", "account-why", "account-form"],
+  "tutorial": [
+    "tour", "home",
+    "notes", "tasks", "events", "alarms", "ledger", "counter", "invest", "security",
+    "safety",
+    "ai-about", "ai-pick", "finish"
+  ],
+  "chapters": [
+    { "id": "ai-claude", "section": "ai", "title": "Claude", "badge": "おすすめ", "summary": "無料プランでもつなげて、追加も編集もできます", "pages": ["claude-1", "claude-2", "claude-3", "ai-allow", "claude-use", "ai-check"] },
+    { "id": "ai-muse", "section": "ai", "title": "Muse", "summary": "Meta の AI。スマホのアプリだけで設定できます", "pages": ["muse-1", "muse-2", "muse-3", "ai-allow", "ai-check"] },
+    { "id": "ai-chatgpt", "section": "ai", "title": "ChatGPT", "summary": "会社向けプランが中心。個人のプランでは制限があります", "pages": ["chatgpt-1", "chatgpt-2", "chatgpt-3", "ai-allow", "chatgpt-use", "ai-check"] },
+    { "id": "ai-gemini", "section": "ai", "title": "Gemini", "summary": "日本ではまだ使えないアカウントがあります", "pages": ["gemini-1", "gemini-2", "gemini-3", "ai-allow", "gemini-use", "ai-check"] },
+    { "id": "ai-tips", "section": "ai", "title": "頼み方の例", "summary": "AI にできること・できないこと、つなぐのをやめる方法", "pages": ["ai-about", "ai-examples", "ai-limits", "ai-stop"] },
+
+    { "id": "notes", "section": "module", "title": "メモ", "summary": "書く・分ける・探す", "pages": ["notes", "notes-write", "notes-find"] },
+    { "id": "tasks", "section": "module", "title": "タスク", "summary": "やることと期限", "pages": ["tasks", "tasks-write"] },
+    { "id": "events", "section": "module", "title": "カレンダー", "summary": "予定・共有・開運日", "pages": ["events", "events-write", "events-lucky", "events-share"] },
+    { "id": "alarms", "section": "module", "title": "タイマー", "summary": "いくつも並べて使えるタイマー", "pages": ["alarms"] },
+    { "id": "ledger", "section": "module", "title": "家計簿", "summary": "収入と支出、予算、まとめ", "pages": ["ledger", "ledger-write", "ledger-more"] },
+    { "id": "counter", "section": "module", "title": "カウンター", "summary": "大きなボタンで数える", "pages": ["counter"] },
+    { "id": "invest", "section": "module", "title": "投資の学習", "summary": "教材と、仮のお金での練習", "pages": ["invest", "invest-more"] },
+    { "id": "security", "section": "module", "title": "セキュリティ", "summary": "端末の診断と詐欺の確認", "pages": ["security", "security-fraud"] },
+
+    { "id": "app-account", "section": "app", "title": "アカウントの作り方", "summary": "友だちにすすめるときや、別の端末で使うとき", "pages": ["account-why", "account-form", "account-mail"] },
+    { "id": "app-home", "section": "app", "title": "TOP 画面", "summary": "泡の見方と動かし方", "pages": ["home"] },
+    { "id": "app-safety", "section": "app", "title": "履歴と巻き戻し", "summary": "まちがえたときに元へ戻す", "pages": ["safety"] },
+    { "id": "app-sync", "section": "app", "title": "端末と同期", "summary": "PC・Android・iPhone で同じデータを使う", "pages": ["sync"] }
+  ],
+  "pages": {
+    "welcome": {
+      "title": "ようこそ！",
+      "image": "welcome.webp",
+      "body": "メモ・タスク・予定・家計簿などを、ひとつにまとめて管理できるアプリです。\nあなたが使っている AI とつなぐと、「牛乳を買うってメモしといて」と話しかけるだけで、AI が代わりに書いてくれます。",
+      "note": "横に送ると次のページへ進みます。もうアカウントを持っている方は、右上の「ログイン」を押してください。"
+    },
+    "account-why": {
+      "title": "はじめにアカウントを作ります",
+      "image": "sync.webp",
+      "body": "アカウントがあると、スマホとパソコンで同じデータを使えて、機種変更をしてもなくなりません。",
+      "points": ["お金はかかりません", "書いた内容は、自分と、自分が共有や許可をした相手だけが見られます", "AI とつなぐときにも、このアカウントを使います"]
+    },
+    "account-form": {
+      "title": "メールアドレスとパスワードを決める",
+      "image": "account-form.webp",
+      "body": "用意するのは、この 2 つだけです。",
+      "points": ["受け取れるメールアドレスを入れます", "パスワードは 8 文字以上で、ほかで使っていないものにします", "「登録する」を押します"],
+      "note": "パスワードは AI とつなぐときにも使います。忘れないように控えておいてください。"
+    },
+    "account-mail": {
+      "title": "確認メールが届いたら",
+      "image": "account-mail.webp",
+      "body": "登録したあと、確認メールの案内が出たときだけ行います。案内が出なければ、そのまま使えます。",
+      "points": ["届いたメールを開きます", "メールの中のリンクを押します", "アプリに戻って、決めたメールアドレスとパスワードでログインします"],
+      "note": "英語のメールや、「Supabase」という名前で届くことがあります。見つからないときは、迷惑メールの中を見てください。"
+    },
+    "tour": {
+      "title": "使い方を見てみましょう",
+      "image": "tour.webp",
+      "body": "前半でそれぞれの機能を、後半で AI のつなぎ方を案内します。横に送って進んでください。",
+      "jump": { "label": "先に AI とつなぐ", "page": "ai-about" },
+      "note": "途中でやめても、TOP 画面の左下の本のアイコンからいつでも見られます。"
+    },
+    "home": {
+      "title": "TOP 画面は「泡」が入口",
+      "image": "home.webp",
+      "body": "ひとつの泡が、ひとつの機能です。",
+      "points": ["泡を押すと、その機能が開きます", "中の数字は、未完了のタスクや今日の予定などの数です。数が増えると泡も大きくなります", "左下の本のアイコンで使い方、右上の歯車で設定が開きます"]
+    },
+
+    "notes": {
+      "title": "メモ",
+      "image": "notes.webp",
+      "body": "思いついたことを、すぐ書きとめる場所です。",
+      "points": ["右下の + で新しいメモを書きます", "上の見出しで、カテゴリごとに切り替えます", "よく使うメモは、右へスワイプするとお気に入りになります(PC は星を押します)"]
+    },
+    "notes-write": {
+      "title": "メモを書く",
+      "image": "notes-write.webp",
+      "body": "タイトルと本文のほかに、カテゴリとタグを付けられます。",
+      "points": ["同じ形で何度も書くものは、テンプレートに登録できます", "変更は「履歴」に残るので、あとから前の内容に戻せます"]
+    },
+    "notes-find": {
+      "title": "メモを探す・まとめて直す",
+      "image": "notes.webp",
+      "body": "メモが増えても、すぐ見つけられます。",
+      "points": ["上の検索欄で、タイトル・本文・タグから探します", "右上のフィルターで、日付やタグ、お気に入りで絞り込みます", "「︙」の「まとめて選ぶ」で、いくつものメモを一度に移動・削除できます"]
+    },
+
+    "tasks": {
+      "title": "タスク",
+      "image": "tasks.webp",
+      "body": "やることを並べて、終わったら丸を押すだけです。",
+      "points": ["右下の + で追加します", "期限をすぎると赤い字で知らせます", "旗の色は優先度です"]
+    },
+    "tasks-write": {
+      "title": "期限と優先度を付ける",
+      "image": "tasks-write.webp",
+      "body": "タスクを押すと、中身を直せます。",
+      "points": ["期限を入れたタスクは、カレンダーにも並びます", "いらなくなったら、右上のゴミ箱へ移します"]
+    },
+
+    "events": {
+      "title": "カレンダー",
+      "image": "events.webp",
+      "body": "予定と祝日、期限のあるタスクをまとめて見られます。",
+      "points": ["右下の + か、日付を押して予定を入れます", "左下の「予定」をもう一度押すと、月・週・3日・日の見せ方を選べます", "家族や友人と、カレンダーを共有できます"]
+    },
+    "events-write": {
+      "title": "予定を入れる",
+      "image": "events-write.webp",
+      "body": "時間や場所のほか、くり返しや通知も決められます。",
+      "points": ["毎週・毎月などのくり返しは、1回だけの変更もできます", "日付が決まっていない予定は「キープ」に置いておけます"]
+    },
+    "events-lucky": {
+      "title": "開運日を見る",
+      "image": "events-lucky.webp",
+      "body": "一粒万倍日や天赦日などを、これからの日付で一覧にします。",
+      "points": ["見たい吉日だけに絞り込めます", "カレンダーの日を押すと、六曜や旧暦などその日の暦が全部見られます"]
+    },
+    "events-share": {
+      "title": "カレンダーを共有する",
+      "image": "events-more.webp",
+      "body": "招待リンクを送った相手と、同じカレンダーを使えます。",
+      "points": ["共有するには、新しいカレンダーを作って招待リンクを送ります", "リンクを受け取った人は、開いてログインすると参加できます。「その他」の「招待で参加」からも入れます", "予定ごとにコメントや写真を付けられます"],
+      "note": "最初からある「マイカレンダー」は自分専用で、共有はできません。共有のやりとりには通信が必要です。"
+    },
+
+    "alarms": {
+      "title": "タイマー",
+      "image": "alarms.webp",
+      "body": "いくつものタイマーを並べて、同時に動かせます。",
+      "points": ["右下の + で増やします", "名前と時間は、押すとその場で書き換えられます", "矢印の印を付けると、くり返し動きます"],
+      "note": "時間を知らせるのは、アプリを開いている間だけです。"
+    },
+
+    "ledger": {
+      "title": "家計簿",
+      "image": "ledger.webp",
+      "body": "その月の収入と支出、何に使ったかがひと目で分かります。",
+      "points": ["右下の + で収支を入れます", "「プライベート」と「仕事」を分けて付けられます", "棒の長さで、支出の多いものが分かります"]
+    },
+    "ledger-write": {
+      "title": "収支を入れる",
+      "image": "ledger-write.webp",
+      "body": "金額とカテゴリを入れるだけで残せます。",
+      "points": ["Android のアプリ版では、レシートを撮ると合計・日付・店名を読み取ります", "銀行やカードの明細(CSV)もまとめて取り込めます"]
+    },
+    "ledger-more": {
+      "title": "予算と年間のまとめ",
+      "image": "ledger-year.webp",
+      "body": "右上のボタンから開けます。",
+      "points": ["月の予算を決めると、使いすぎが分かります", "家賃や給料など毎月の収支は、登録しておくと自動で入ります", "年間のまとめは CSV で書き出せます"]
+    },
+
+    "counter": {
+      "title": "カウンター",
+      "image": "counter.webp",
+      "body": "大きなボタンを押して数えます。",
+      "points": ["「記録」で、その時の数を残せます", "「リセット」で 0 に戻ります"],
+      "note": "数はこの端末の中だけに残ります。ほかの端末や AI からは見えません。"
+    },
+
+    "invest": {
+      "title": "投資の学習",
+      "image": "invest.webp",
+      "body": "投資の基本を、図と問題で学べます。",
+      "points": ["「学習」の教材を、1 から順に進めます", "「デモ」では、仮のお金で売買の練習ができます"],
+      "note": "本物の注文を出す機能はありません。教材の数字はすべて架空で、売買を勧めるものではありません。"
+    },
+    "invest-more": {
+      "title": "練習して、振り返る",
+      "image": "invest-demo.webp",
+      "body": "下のタブで切り替えます。",
+      "points": ["「資料」で、参考になる情報元を読めます", "「デモ」で、仮のお金を使って試します", "「実績」で、結果と気づきを振り返ります"]
+    },
+
+    "security": {
+      "title": "セキュリティ",
+      "image": "security.webp",
+      "body": "この端末の安全を確かめ、直し方を案内します。",
+      "points": ["「診断する」を押すと、気をつけるところが並びます", "Android と Windows のアプリ版は自動で調べます", "iPhone や Web 版では、自分で確かめる項目が出ます"]
+    },
+    "security-fraud": {
+      "title": "あやしい連絡を確かめる",
+      "image": "security-fraud.webp",
+      "body": "「詐欺・流出」では、届いたメッセージやリンクがあやしくないかを調べられます。",
+      "points": ["気になる文やリンクを貼り付けて調べます", "パスワードが流出していないかも確かめられます", "「ニュース」には、毎日のセキュリティのニュースが並びます"],
+      "note": "結果は目安です。「あやしいところは見つからない」と出ても、お金や暗証番号を求められたら、相手の公式の窓口で確かめてください。"
+    },
+
+    "safety": {
+      "title": "まちがえても戻せます",
+      "image": "history.webp",
+      "body": "右上の歯車から「履歴」を開くと、自分と AI が加えた変更が並んでいます。",
+      "points": ["AI が変えたものには「AI」の札が付きます", "時計のボタンを押すと、その時点の状態に戻ります"],
+      "note": "戻した時点より後の変更は消え、元に戻せません。"
+    },
+    "sync": {
+      "title": "どの端末でも同じデータ",
+      "image": "sync.webp",
+      "body": "同じアカウントでログインすると、PC とスマホで同じデータを使えます。",
+      "points": ["電波が悪いときも、アプリ版ならそのまま使えます。つながったときに自動で合わせます", "すぐ合わせたいときは、設定の「今すぐ同期」を押します", "iPhone は Web 版を使います。Safari の共有ボタンから「ホーム画面に追加」すると、アプリのように開けます"]
+    },
+
+    "ai-about": {
+      "title": "AI とつなぐと、できること",
+      "image": "ai-about.webp",
+      "body": "いつも使っている AI に話しかけるだけで、このアプリの中身を見たり、書いたりしてもらえます。",
+      "points": ["「牛乳を買うってメモしといて」", "「今日のタスクを教えて」", "「金曜の 19 時に飲み会の予定を入れて」"],
+      "note": "AI が見られるのは、あなたが許可したあなたのデータだけです。AI が変えたものは履歴に残り、元に戻せます。"
+    },
+    "ai-pick": {
+      "kind": "ai-picker",
+      "title": "どの AI とつなぎますか？",
+      "body": "選ぶと、その AI の設定を 1 つずつ案内します。5 分ほどで終わります。迷ったら Claude がおすすめです。",
+      "note": "あとから別の AI を足すこともできます。使える条件は 2026 年 12 月に調べたもので、変わることがあります。"
+    },
+    "ai-allow": {
+      "title": "ログインして「許可する」",
+      "image": "ai-allow.webp",
+      "body": "このアプリの許可画面が開きます。",
+      "points": ["AI のアカウントではなく、このアプリのメールアドレスとパスワードでログインします", "AI の名前を確かめて「許可する」を押します", "AI の画面に戻れば、つながっています"],
+      "note": "自分で設定を始めたとき以外にこの画面が出たら、「許可しない」を押してください。"
+    },
+    "ai-check": {
+      "kind": "ai-check",
+      "title": "つながったか試してみよう",
+      "image": "ai-check.webp",
+      "body": "下の文をコピーして、AI に送ってください。AI が「追加しました」と答えたら、ここに戻ってボタンを押します。",
+      "copy": { "label": "AI に送る文", "text": "総合管理アプリに「AI とつながった」とメモして" },
+      "note": "AI が「できません」と答えるときは、新しいチャットを開き、この連携がオンになっているかを確かめてから、もう一度送ってください。"
+    },
+    "ai-examples": {
+      "title": "こんなふうに頼めます",
+      "image": "ai-about.webp",
+      "body": "ふだんの言葉で大丈夫です。",
+      "points": ["メモ:「今の話を要点だけメモしておいて」", "タスク:「洗濯のタスク、終わったから完了にして」", "予定:「来週の空いている日を教えて」", "家計簿:「コンビニで 580 円使ったのを付けておいて」", "セキュリティ:「スマホの診断の結果を見て、直すところを教えて」"]
+    },
+    "ai-limits": {
+      "title": "AI にできないこと",
+      "body": "次のものは、AI からは動かせません。",
+      "points": ["タイマーとカウンターの操作", "投資の学習の記録を見ること", "カレンダーへの招待や、公開の設定", "端末の設定を変えること(セキュリティは診断と案内だけです)"],
+      "note": "AI は聞きまちがえることがあります。大事な予定や金額は、アプリでも確かめてください。"
+    },
+    "ai-stop": {
+      "title": "つなぐのをやめるとき",
+      "body": "AI の側の設定で、いつでも外せます。",
+      "points": ["Claude: カスタマイズ → コネクタ で「総合管理」を外す", "ChatGPT: プラグイン で「総合管理」を外す", "Gemini: 接続中のアプリ で「総合管理」の接続を解除する", "Muse: 設定 → コネクター で「リンクを解除」する"]
+    },
+
+    "claude-1": {
+      "title": "Claude: 設定の画面を開く",
+      "image": "claude-1.webp",
+      "body": "ブラウザで Claude を開いて設定します。一度つなげば、スマホの Claude アプリでも使えます。",
+      "points": ["下のボタンで Claude を開き、ログインします(アカウントが無ければ無料で作れます)", "「コネクタ」の画面で「追加」を押します", "「カスタムコネクタを追加」を選びます"],
+      "link": { "label": "Claude のコネクタを開く", "url": "https://claude.ai/customize/connectors" },
+      "note": "無料プランで足せる自作のコネクタは 1 つまでです。画面が違うときは、メニューの「カスタマイズ」→「コネクタ」を探してください。"
+    },
+    "claude-2": {
+      "title": "Claude: このアプリの住所を入れる",
+      "image": "claude-2.webp",
+      "body": "下の URL をコピーして、「MCP サーバー URL」の欄に貼り付けます。",
+      "copy": { "label": "貼り付ける URL", "text": "https://ltrdjuduwtxqeljbfuqf.supabase.co/functions/v1/mcp" },
+      "points": ["名前は「総合管理」にします", "「続ける」を押します"]
+    },
+    "claude-3": {
+      "title": "Claude: 追加して連携する",
+      "image": "claude-3.webp",
+      "body": "ログインの方式などは、最初に選ばれているままで大丈夫です。",
+      "points": ["「追加」を押します", "「連携」(Connect)を押すと、このアプリの許可画面が開きます"],
+      "note": "うまく進まないときは、追加したコネクタを消してやり直し、OAuth の項目で「自動登録(DCR)」を選んでください。"
+    },
+    "claude-use": {
+      "title": "Claude: チャットで使う",
+      "image": "claude-use.webp",
+      "body": "新しいチャットを開いて話しかけます。",
+      "points": ["入力欄の「+」→「コネクタ」で「総合管理」をオンにします", "はじめて使うときは確認が出ます。中身を見て許可してください"]
+    },
+
+    "muse-1": {
+      "title": "Muse: 開いてログインする",
+      "image": "muse-1.webp",
+      "body": "Muse は、スマホのアプリでもブラウザでも設定できます。",
+      "points": ["アプリを入れるか、下のボタンで Muse を開きます", "ログインして、新しいチャットを開きます"],
+      "link": { "label": "Muse を開く", "url": "https://muse.ai" }
+    },
+    "muse-2": {
+      "title": "Muse: この文を送る",
+      "image": "muse-2.webp",
+      "body": "Muse では、チャットで頼むとつなぐ準備をしてくれます。下の文をコピーして、そのまま送ってください。",
+      "copy": { "label": "Muse に送る文", "text": "カスタムコネクターを作成してください。\n名前: 総合管理\n接続先(リモート MCP、Streamable HTTP): https://ltrdjuduwtxqeljbfuqf.supabase.co/functions/v1/mcp\n認証: OAuth(動的クライアント登録、PKCE S256)" }
+    },
+    "muse-3": {
+      "title": "Muse: 「追加」を押す",
+      "image": "muse-3.webp",
+      "body": "返事の下に「カスタムコネクターを追加」が出ます。",
+      "points": ["「追加」を押します", "確認が出たら「続ける」を押します。このアプリの許可画面が開きます"],
+      "note": "パスワードは、開いた許可画面にだけ入れてください。Muse のチャットには書かないでください。"
+    },
+
+    "chatgpt-1": {
+      "title": "ChatGPT: はじめに確認",
+      "image": "chatgpt-1.webp",
+      "body": "ChatGPT では、契約しているプランでできることが変わります。",
+      "points": ["Business・Enterprise・Edu: 見ることも、書くこともできます(追加は管理者が行います)", "Pro: 公式の案内では、見ることだけです", "無料・Plus: 公式の案内に載っていません。追加のボタンが出ないことがあります"],
+      "note": "追加のボタンが出ないときは、代わりに Claude か Muse を試してください。設定はパソコンのブラウザで行います(スマホのアプリではできません)。"
+    },
+    "chatgpt-2": {
+      "title": "ChatGPT: プラグインを追加する",
+      "image": "chatgpt-2.webp",
+      "body": "パソコンのブラウザで設定します。",
+      "points": ["下のボタンで「プラグイン」を開きます", "「+」(追加)を押します", "「カスタム MCP サーバーを追加」を選びます"],
+      "link": { "label": "ChatGPT のプラグインを開く", "url": "https://chatgpt.com/plugins" }
+    },
+    "chatgpt-3": {
+      "title": "ChatGPT: このアプリの住所を入れる",
+      "image": "chatgpt-3.webp",
+      "body": "下の URL をコピーして、「接続」の欄に貼り付けます。",
+      "copy": { "label": "貼り付ける URL", "text": "https://ltrdjuduwtxqeljbfuqf.supabase.co/functions/v1/mcp" },
+      "points": ["名前は「総合管理」にします", "認証は「OAuth」を選びます", "注意書きを読んで、チェックを入れます", "「プラグインとして作成」を押し、できたプラグインをインストールすると、許可画面が開きます"]
+    },
+    "chatgpt-use": {
+      "title": "ChatGPT: チャットで使う",
+      "image": "chatgpt-use.webp",
+      "body": "新しいチャットを開いて話しかけます。",
+      "points": ["入力欄で「@」を打ち、「総合管理」を選びます", "続けて、頼みたいことを書きます", "追加や変更の前に確認が出たら、中身を見て許可します"]
+    },
+
+    "gemini-1": {
+      "title": "Gemini: はじめに確認",
+      "image": "gemini-1.webp",
+      "body": "自分でつなぐ機能は、公式には次の人が対象です。",
+      "points": ["18 歳以上で、個人の Google アカウントを使っている", "アメリカに住んでいて、英語で使っている", "Gemini の「履歴」をオンにしている"],
+      "note": "日本の有料アカウントで使えたという報告もありますが、「カスタム」のボタンが出ないこともあります。そのときは Claude か Muse を試してください。"
+    },
+    "gemini-2": {
+      "title": "Gemini: 接続の画面を開く",
+      "image": "gemini-2.webp",
+      "body": "パソコンのブラウザで設定します。つないだ後は、スマホの Gemini でも使えます。",
+      "points": ["下のボタンで Gemini を開き、ログインします", "メニューの「カスタマイズ」から、接続(コネクタ)の画面を開きます", "「+ カスタム」を押します"],
+      "link": { "label": "Gemini を開く", "url": "https://gemini.google.com" },
+      "note": "見つからないときは「設定」→「接続中のアプリ」(連携サービス)の中を探してください。"
+    },
+    "gemini-3": {
+      "title": "Gemini: このアプリの住所を入れる",
+      "image": "gemini-3.webp",
+      "body": "下の URL をコピーして、「MCP サーバーの URL」の欄に貼り付けます。",
+      "copy": { "label": "貼り付ける URL", "text": "https://ltrdjuduwtxqeljbfuqf.supabase.co/functions/v1/mcp" },
+      "points": ["「次へ」を押します", "注意書きを読んでチェックを入れ、接続を押すと、許可画面が開きます"],
+      "note": "クライアント ID などの欄は、空のままで大丈夫です。"
+    },
+    "gemini-use": {
+      "title": "Gemini: チャットで使う",
+      "image": "gemini-use.webp",
+      "body": "ふつうのチャットを開いて話しかけます(一時チャットでは使えません)。",
+      "points": ["入力欄で「@」を打ち、このアプリを選びます", "続けて、頼みたいことを書きます", "追加や変更の前に確認が出たら、中身を見て許可します"]
+    },
+
+    "finish": {
+      "title": "準備ができました！",
+      "image": "finish.webp",
+      "body": "まずはメモをひとつ書くところから始めてみましょう。",
+      "note": "使い方は、TOP 画面の左下の本のアイコンからいつでも見られます。AI の設定も、そこから続きができます。"
+    }
+  }
+}

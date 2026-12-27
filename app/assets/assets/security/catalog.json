@@ -1,0 +1,1370 @@
+{
+ "schema": 1,
+ "version": 2026122401,
+ "released": "2026-12-24",
+ "notes": [
+  "最初の版。Windows・Android・iPhone / iPad・Mac の診断と、共通の確認項目を入れました",
+  "2026年12月の Windows・Android・iOS・Chrome の更新に合わせています"
+ ],
+ "checks": [
+  {
+   "id": "win-unsupported",
+   "title": "Windows がサポート中の版である",
+   "platforms": [
+    "windows"
+   ],
+   "level": "high",
+   "why": "サポートの終わった Windows には、新しく見つかった穴を直す更新が届きません。24H2(Home / Pro)は 2026年10月13日 に終わりました。",
+   "fix": [
+    "Windows Update を開き、新しい版(26H2)への更新があれば入れる"
+   ],
+   "sources": [
+    "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+    "https://pureinfotech.com/windows-11-24h2-end-support/"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "all": [
+     {
+      "fact": "windows.edition",
+      "op": "in",
+      "value": [
+       "Core",
+       "CoreSingleLanguage",
+       "CoreCountrySpecific",
+       "Professional"
+      ]
+     },
+     {
+      "any": [
+       {
+        "fact": "windows.build",
+        "op": "lt",
+        "value": 19045
+       },
+       {
+        "all": [
+         {
+          "fact": "windows.build",
+          "op": "gte",
+          "value": 22000
+         },
+         {
+          "fact": "windows.build",
+          "op": "lt",
+          "value": 26200
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "action": "windowsUpdate",
+   "problem": "Windows のサポートが終わっています"
+  },
+  {
+   "id": "win10-esu",
+   "title": "Windows 10 の延長更新を受け取っている",
+   "platforms": [
+    "windows"
+   ],
+   "level": "high",
+   "why": "Windows 10 の通常サポートは終わっています。個人向けの延長更新(ESU)に登録した PC だけ、2027年10月12日 まで更新が届きます。",
+   "fix": [
+    "Windows Update を開き、「拡張セキュリティ更新プログラム」に登録済みかを見る",
+    "登録できないときは、Windows 11 への移行を考える"
+   ],
+   "sources": [
+    "https://www.bleepingcomputer.com/news/microsoft/microsoft-quietly-extends-free-windows-10-esu-support-to-october-2027/amp/"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "fact": "windows.build",
+    "op": "eq",
+    "value": 19045
+   },
+   "repeatDays": 60,
+   "action": "windowsUpdate"
+  },
+  {
+   "id": "win-monthly-patch",
+   "title": "今月の Windows の更新が入っている",
+   "platforms": [
+    "windows"
+   ],
+   "level": "high",
+   "why": "2026年12月の更新では、すでに攻撃に使われている穴も直されています。",
+   "fix": [
+    "Windows Update を開いて「更新プログラムのチェック」を押す",
+    "終わったら PC を再起動する"
+   ],
+   "sources": [
+    "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+    "https://petri.com/microsoft-december-2026-patch-tuesday-updates/"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "fact": "windows.build",
+    "op": "in",
+    "value": [
+     26200,
+     26300,
+     28000
+    ]
+   },
+   "bad": {
+    "any": [
+     {
+      "all": [
+       {
+        "fact": "windows.build",
+        "op": "in",
+        "value": [
+         26200,
+         26300
+        ]
+       },
+       {
+        "fact": "windows.ubr",
+        "op": "lt",
+        "value": 10248
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "fact": "windows.build",
+        "op": "eq",
+        "value": 28000
+       },
+       {
+        "fact": "windows.ubr",
+        "op": "lt",
+        "value": 3779
+       }
+      ]
+     }
+    ]
+   },
+   "action": "windowsUpdate",
+   "problem": "今月の Windows の更新が入っていません"
+  },
+  {
+   "id": "win-antivirus",
+   "title": "ウイルス対策が動いている",
+   "platforms": [
+    "windows"
+   ],
+   "level": "high",
+   "why": "ウイルス対策が止まっていると、危ないファイルを開いても気づけません。",
+   "fix": [
+    "Windows セキュリティを開き、「ウイルスと脅威の防止」をオンにする"
+   ],
+   "sources": [
+    "https://support.microsoft.com/windows"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "all": [
+     {
+      "fact": "antivirus.active",
+      "op": "eq",
+      "value": false
+     },
+     {
+      "fact": "defender.realtime",
+      "op": "ne",
+      "value": true
+     }
+    ]
+   },
+   "action": "windowsSecurity",
+   "problem": "ウイルス対策が動いていません"
+  },
+  {
+   "id": "win-definitions",
+   "title": "ウイルス定義ファイルが新しい",
+   "platforms": [
+    "windows"
+   ],
+   "level": "medium",
+   "why": "定義ファイルが古いと、新しいウイルスを見つけられません。",
+   "fix": [
+    "「定義ファイルを更新する」を押す"
+   ],
+   "sources": [
+    "https://www.microsoft.com/wdsi/defenderupdates"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "fact": "defender.realtime",
+    "op": "eq",
+    "value": true
+   },
+   "bad": {
+    "fact": "defender.signatureAgeDays",
+    "op": "gt",
+    "value": 3
+   },
+   "action": "defenderUpdate",
+   "problem": "ウイルス定義ファイルが古くなっています"
+  },
+  {
+   "id": "win-quick-scan",
+   "title": "最近ウイルススキャンをしている",
+   "platforms": [
+    "windows"
+   ],
+   "level": "low",
+   "why": "定期的なスキャンで、入り込んだままのものを見つけられます。",
+   "fix": [
+    "「クイックスキャンをする」を押す"
+   ],
+   "sources": [
+    "https://support.microsoft.com/windows"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "fact": "defender.realtime",
+    "op": "eq",
+    "value": true
+   },
+   "bad": {
+    "fact": "defender.quickScanAgeDays",
+    "op": "gt",
+    "value": 14
+   },
+   "action": "defenderQuickScan",
+   "problem": "しばらくウイルススキャンをしていません"
+  },
+  {
+   "id": "win-tamper",
+   "title": "ウイルス対策を勝手に止められない設定になっている",
+   "platforms": [
+    "windows"
+   ],
+   "level": "medium",
+   "why": "「改ざん防止」がオフだと、ウイルスが先にウイルス対策を止めてしまうことがあります。",
+   "fix": [
+    "Windows セキュリティ →「ウイルスと脅威の防止の設定」→「改ざん防止」をオンにする"
+   ],
+   "sources": [
+    "https://learn.microsoft.com/defender-endpoint/prevent-changes-to-security-settings-with-tamper-protection"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "fact": "defender.realtime",
+    "op": "eq",
+    "value": true
+   },
+   "bad": {
+    "fact": "defender.tamper",
+    "op": "eq",
+    "value": false
+   },
+   "action": "windowsSecurity",
+   "problem": "ウイルス対策を勝手に止められる設定です"
+  },
+  {
+   "id": "win-firewall",
+   "title": "ファイアウォールが全部オンである",
+   "platforms": [
+    "windows"
+   ],
+   "level": "high",
+   "why": "ファイアウォールがオフだと、同じネットワークの機器やインターネットから直接入り込まれやすくなります。",
+   "fix": [
+    "ファイアウォールの画面で、「ドメイン」「プライベート」「パブリック」を全部オンにする"
+   ],
+   "sources": [
+    "https://support.microsoft.com/windows"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "firewall.allOn",
+    "op": "eq",
+    "value": false
+   },
+   "action": "windowsFirewall",
+   "problem": "ファイアウォールがオフになっています"
+  },
+  {
+   "id": "win-encryption",
+   "title": "ディスクが暗号化されている",
+   "platforms": [
+    "windows"
+   ],
+   "level": "medium",
+   "why": "暗号化していないと、PC を失くしたときに中のファイルをそのまま読まれます。",
+   "fix": [
+    "「デバイスの暗号化」または BitLocker をオンにする",
+    "回復キーは、PC とは別の場所に控える(失くすと自分も開けなくなります)"
+   ],
+   "sources": [
+    "https://support.microsoft.com/windows"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "disk.encrypted",
+    "op": "eq",
+    "value": false
+   },
+   "action": "windowsEncryption",
+   "problem": "ディスクが暗号化されていません"
+  },
+  {
+   "id": "win-uac",
+   "title": "管理者の確認画面(UAC)がオンである",
+   "platforms": [
+    "windows"
+   ],
+   "level": "high",
+   "why": "オフだと、開いたプログラムが確認なしに PC 全体を書き換えられます。",
+   "fix": [
+    "スタートで「UAC」を検索し、「ユーザー アカウント制御設定の変更」を既定の位置に戻す"
+   ],
+   "sources": [
+    "https://learn.microsoft.com/windows/security/application-security/application-control/user-account-control/"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "uac.enabled",
+    "op": "eq",
+    "value": false
+   },
+   "problem": "管理者の確認画面(UAC)がオフになっています"
+  },
+  {
+   "id": "win-remote-desktop",
+   "title": "リモートデスクトップを開けっぱなしにしていない",
+   "platforms": [
+    "windows"
+   ],
+   "level": "medium",
+   "why": "ランサムウェアの入り口としてよく狙われます。使っていなければ閉じるのが安全です。",
+   "fix": [
+    "使っていなければ、リモートデスクトップをオフにする"
+   ],
+   "sources": [
+    "https://www.ipa.go.jp/security/"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "remoteDesktop.enabled",
+    "op": "eq",
+    "value": true
+   },
+   "action": "windowsRemote",
+   "problem": "リモートデスクトップが開いています"
+  },
+  {
+   "id": "win-smb1",
+   "title": "古い共有の仕組み(SMB1)が入っていない",
+   "platforms": [
+    "windows"
+   ],
+   "level": "high",
+   "why": "WannaCry などの感染の広がりに使われた、古い仕組みです。",
+   "fix": [
+    "スタートで「Windows の機能の有効化または無効化」を開き、「SMB 1.0/CIFS」のチェックを外す"
+   ],
+   "sources": [
+    "https://learn.microsoft.com/windows-server/storage/file-server/troubleshoot/smbv1-not-installed-by-default-in-windows"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "smb1.present",
+    "op": "eq",
+    "value": true
+   },
+   "problem": "古い共有の仕組み(SMB1)が入っています"
+  },
+  {
+   "id": "win-secure-boot",
+   "title": "セキュアブートがオンである",
+   "platforms": [
+    "windows"
+   ],
+   "level": "low",
+   "why": "Windows が起動する前に入り込むウイルスを防ぎます。",
+   "fix": [
+    "PC の説明書を見て、UEFI(BIOS)の設定で Secure Boot をオンにする。先に BitLocker の回復キーを控える"
+   ],
+   "sources": [
+    "https://support.microsoft.com/windows"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "secureBoot.enabled",
+    "op": "eq",
+    "value": false
+   },
+   "problem": "セキュアブートがオフになっています"
+  },
+  {
+   "id": "win-guest",
+   "title": "ゲストアカウントが無効である",
+   "platforms": [
+    "windows"
+   ],
+   "level": "medium",
+   "why": "パスワードなしで PC に入れる入り口になります。",
+   "fix": [
+    "管理者のターミナルで「net user guest /active:no」を実行する"
+   ],
+   "sources": [
+    "https://learn.microsoft.com/windows/security/identity-protection/access-control/local-accounts"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "guest.enabled",
+    "op": "eq",
+    "value": true
+   },
+   "problem": "ゲストアカウントが有効です"
+  },
+  {
+   "id": "win-autologon",
+   "title": "パスワードなしの自動サインインになっていない",
+   "platforms": [
+    "windows"
+   ],
+   "level": "medium",
+   "why": "電源を入れるだけで、だれでも中を見られます。",
+   "fix": [
+    "サインインの設定で PIN か顔・指紋を使うようにする"
+   ],
+   "sources": [
+    "https://support.microsoft.com/windows"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "autoLogon.enabled",
+    "op": "eq",
+    "value": true
+   },
+   "action": "windowsSignIn",
+   "problem": "パスワードなしで自動サインインします"
+  },
+  {
+   "id": "win-hosts",
+   "title": "行き先の書き換え(hosts)が無い",
+   "platforms": [
+    "windows"
+   ],
+   "level": "medium",
+   "why": "hosts ファイルが書き換えられると、正しい住所を入れても偽のサイトにつながります。自分で書いた覚えがあれば問題ありません。",
+   "fix": [
+    "C:\\Windows\\System32\\drivers\\etc\\hosts を開き、覚えのない行が無いかを見る",
+    "覚えがなければ、クイックスキャンもする"
+   ],
+   "sources": [
+    "https://support.microsoft.com/windows"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "hosts.custom",
+    "op": "gt",
+    "value": 0
+   },
+   "action": "defenderQuickScan",
+   "problem": "行き先の書き換え(hosts)があります"
+  },
+  {
+   "id": "win-proxy",
+   "title": "通信の中継(プロキシ)が勝手に設定されていない",
+   "platforms": [
+    "windows"
+   ],
+   "level": "low",
+   "why": "ウイルスが通信をのぞくために設定することがあります。会社や自分で設定したものなら問題ありません。",
+   "fix": [
+    "プロキシの設定を開き、覚えがなければオフにする"
+   ],
+   "sources": [
+    "https://support.microsoft.com/windows"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "proxy.enabled",
+    "op": "eq",
+    "value": true
+   },
+   "action": "windowsProxy",
+   "problem": "通信の中継(プロキシ)が設定されています"
+  },
+  {
+   "id": "win-startup",
+   "title": "怪しい場所から自動で起動するものが無い",
+   "platforms": [
+    "windows"
+   ],
+   "level": "high",
+   "why": "一時フォルダーから起動するものや、中身を隠した命令は、ウイルスがよく使う形です。",
+   "fix": [
+    "自動で起動するアプリを開き、覚えのないものをオフにする",
+    "クイックスキャンをする"
+   ],
+   "sources": [
+    "https://attack.mitre.org/techniques/T1547/001/"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "startup.suspicious",
+    "op": "gt",
+    "value": 0
+   },
+   "action": "windowsStartup",
+   "problem": "怪しい場所から自動で起動するものがあります"
+  },
+  {
+   "id": "app-chrome",
+   "title": "Google Chrome が新しい版である",
+   "platforms": [
+    "windows"
+   ],
+   "level": "high",
+   "why": "2026年12月17日の更新で、もっとも危険な種類の穴が直されました。",
+   "fix": [
+    "Chrome の右上の「︙」→「ヘルプ」→「Google Chrome について」を開き、更新して再起動する"
+   ],
+   "sources": [
+    "https://forest.watch.impress.co.jp/docs/news/2165877.html"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "app": "Google Chrome"
+   },
+   "bad": {
+    "app": "Google Chrome",
+    "below": "159.0.8154.112"
+   },
+   "action": "windowsApps",
+   "problem": "Google Chrome が古い版です"
+  },
+  {
+   "id": "app-winrar",
+   "title": "WinRAR が新しい版である",
+   "platforms": [
+    "windows"
+   ],
+   "level": "high",
+   "why": "細工された圧縮ファイルを開くと、PC を乗っ取られるおそれがあります。WinRAR は自動では更新されません。",
+   "fix": [
+    "公式サイトから 7.23 以上を入れ直す。使っていなければ消す"
+   ],
+   "sources": [
+    "https://www.malwarebytes.com/blog/news/2026/07/winrar-flaw-could-allow-attackers-to-take-control-of-your-computer",
+    "https://forest.watch.impress.co.jp/docs/news/2121981.html"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "app": "WinRAR"
+   },
+   "bad": {
+    "app": "WinRAR",
+    "below": "7.23"
+   },
+   "action": "windowsApps",
+   "problem": "WinRAR が古い版です"
+  },
+  {
+   "id": "app-7zip",
+   "title": "7-Zip が新しい版である",
+   "platforms": [
+    "windows"
+   ],
+   "level": "high",
+   "why": "細工された圧縮ファイルを開くと、プログラムを動かされるおそれがあります。7-Zip は自動では更新されません。",
+   "fix": [
+    "公式サイト(7-zip.org)から 26.02 以上を入れ直す"
+   ],
+   "sources": [
+    "https://bleepingcomputer.com/news/security/update-now-7-zip-fixes-rce-flaw-exploitable-with-malicious-archives"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "app": "7-Zip"
+   },
+   "bad": {
+    "app": "7-Zip",
+    "below": "26.02"
+   },
+   "action": "windowsApps",
+   "problem": "7-Zip が古い版です"
+  },
+  {
+   "id": "app-notepadpp",
+   "title": "Notepad++ が新しい版である",
+   "platforms": [
+    "windows"
+   ],
+   "level": "medium",
+   "why": "8.9.9 で 6 件の穴が直されました。",
+   "fix": [
+    "Notepad++ の「?」→「更新」から 8.9.9 以上にする"
+   ],
+   "sources": [
+    "https://gbhackers.com/notepad-8-9-9-released-to-fix-6-security-vulnerabilities/amp/"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "app": "Notepad++"
+   },
+   "bad": {
+    "app": "Notepad++",
+    "below": "8.9.9"
+   },
+   "action": "windowsApps",
+   "problem": "Notepad++ が古い版です"
+  },
+  {
+   "id": "android-unsupported",
+   "title": "Android がサポート中の版である",
+   "platforms": [
+    "android"
+   ],
+   "level": "high",
+   "why": "Android 13 以前には、Google から穴を直す更新が出なくなりました。",
+   "fix": [
+    "「システムの更新」で新しい Android にできるかを見る",
+    "できない機種なら、銀行や決済のアプリを入れず、買い替えを考える"
+   ],
+   "sources": [
+    "https://heise.de/-11262704"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "android.sdk",
+    "op": "lt",
+    "value": 34
+   },
+   "action": "androidUpdate",
+   "problem": "Android のサポートが終わっています"
+  },
+  {
+   "id": "android-patch",
+   "title": "セキュリティ更新が 90 日以内のものである",
+   "platforms": [
+    "android"
+   ],
+   "level": "high",
+   "why": "Android の穴を直す更新は毎月出ています。古いままだと、知られている穴を狙われます。",
+   "fix": [
+    "「システムの更新」を開き、更新があれば入れる"
+   ],
+   "sources": [
+    "https://source.android.com/docs/security/bulletin/2026/2026-12-01"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "android.patch",
+    "op": "olderThanDays",
+    "value": 90
+   },
+   "action": "androidUpdate",
+   "problem": "セキュリティ更新が 90 日以上前のものです"
+  },
+  {
+   "id": "android-lock",
+   "title": "画面ロックがかかっている",
+   "platforms": [
+    "android"
+   ],
+   "level": "high",
+   "why": "ロックが無いと、失くしたときに中を全部見られます。",
+   "fix": [
+    "画面ロックを設定する(6 桁以上の PIN か、指紋・顔)"
+   ],
+   "sources": [
+    "https://support.google.com/android/answer/9079129"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "android.locked",
+    "op": "eq",
+    "value": false
+   },
+   "action": "androidSecurity",
+   "problem": "画面ロックがかかっていません"
+  },
+  {
+   "id": "android-encryption",
+   "title": "端末が暗号化されている",
+   "platforms": [
+    "android"
+   ],
+   "level": "medium",
+   "why": "暗号化されていないと、失くしたときに中身を読まれます。",
+   "fix": [
+    "セキュリティの設定で暗号化をオンにする"
+   ],
+   "sources": [
+    "https://source.android.com/docs/security/features/encryption"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "android.encrypted",
+    "op": "eq",
+    "value": false
+   },
+   "action": "androidSecurity",
+   "problem": "端末が暗号化されていません"
+  },
+  {
+   "id": "android-adb",
+   "title": "USB デバッグがオフである",
+   "platforms": [
+    "android"
+   ],
+   "level": "medium",
+   "why": "オンのままだと、つないだ PC から端末を操作されるおそれがあります。",
+   "fix": [
+    "開発者向けオプションで「USB デバッグ」をオフにする"
+   ],
+   "sources": [
+    "https://developer.android.com/studio/debug/dev-options"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "android.adb",
+    "op": "eq",
+    "value": true
+   },
+   "action": "androidDeveloper",
+   "problem": "USB デバッグがオンになっています"
+  },
+  {
+   "id": "android-root",
+   "title": "端末が改造(root 化)されていない",
+   "platforms": [
+    "android"
+   ],
+   "level": "high",
+   "why": "改造された端末では、アプリ同士の仕切りが効かず、パスワードを盗まれやすくなります。",
+   "fix": [
+    "覚えがなければ、大事なデータを控えてから初期化する"
+   ],
+   "sources": [
+    "https://source.android.com/docs/security/overview/app-security"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "android.rooted",
+    "op": "eq",
+    "value": true
+   },
+   "problem": "端末が改造(root 化)されています"
+  },
+  {
+   "id": "android-accessibility",
+   "title": "画面を読み取れるアプリを確かめた",
+   "platforms": [
+    "android"
+   ],
+   "level": "medium",
+   "why": "「ユーザー補助」を許したアプリは、画面を読み取り、代わりに操作できます。銀行の情報を盗むアプリがよく悪用します。",
+   "fix": [
+    "ユーザー補助の設定を開き、覚えのないアプリをオフにする"
+   ],
+   "sources": [
+    "https://support.google.com/accessibility/android"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "fact": "android.accessibilityApps",
+    "op": "gt",
+    "value": 0
+   },
+   "repeatDays": 30,
+   "action": "androidAccessibility"
+  },
+  {
+   "id": "android-sideload",
+   "title": "ストア以外から入れたアプリを確かめた",
+   "platforms": [
+    "android"
+   ],
+   "level": "medium",
+   "why": "ストアの審査を通っていないアプリです。偽の宅配や銀行のアプリは、この方法で入れさせます。",
+   "fix": [
+    "「スキャン」のタブで一覧を見て、覚えのないアプリを消す"
+   ],
+   "sources": [
+    "https://support.google.com/android/answer/2812853"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "fact": "android.sideloaded",
+    "op": "gt",
+    "value": 0
+   },
+   "repeatDays": 30,
+   "action": "androidApps"
+  },
+  {
+   "id": "android-play-protect",
+   "title": "Play プロテクトがオンである",
+   "platforms": [
+    "android"
+   ],
+   "level": "medium",
+   "why": "入っているアプリに危ないものが無いかを、Google が毎日調べる機能です。",
+   "fix": [
+    "Play プロテクトを開き、「アプリのスキャン」がオンになっているかを見る"
+   ],
+   "sources": [
+    "https://support.google.com/android/answer/2812853"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 90,
+   "action": "androidPlayProtect"
+  },
+  {
+   "id": "ios-version",
+   "title": "iOS / iPadOS が最新である(自動)",
+   "platforms": [
+    "ios"
+   ],
+   "level": "high",
+   "why": "穴を直した iOS 27.3 と iOS 26.7.4 が出ています。",
+   "fix": [
+    "「設定」→「一般」→「ソフトウェアアップデート」で更新する"
+   ],
+   "sources": [
+    "https://support.apple.com/150141",
+    "https://support.apple.com/en-ca/150142"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "any": [
+     {
+      "fact": "ios.version",
+      "op": "versionBelow",
+      "value": "26.7.4"
+     },
+     {
+      "all": [
+       {
+        "fact": "ios.major",
+        "op": "eq",
+        "value": 27
+       },
+       {
+        "fact": "ios.version",
+        "op": "versionBelow",
+        "value": "27.3"
+       }
+      ]
+     }
+    ]
+   },
+   "problem": "iOS / iPadOS が古い版です"
+  },
+  {
+   "id": "ios-jailbreak",
+   "title": "端末が改造(脱獄)されていない",
+   "platforms": [
+    "ios"
+   ],
+   "level": "high",
+   "why": "改造された端末では、アプリ同士の仕切りが効かず、パスワードを盗まれやすくなります。",
+   "fix": [
+    "大事なデータを控えてから、「設定」→「一般」→「転送またはリセット」で初期化する"
+   ],
+   "sources": [
+    "https://support.apple.com/guide/security/welcome/web"
+   ],
+   "added": "2026-12-24",
+   "bad": {
+    "fact": "ios.jailbroken",
+    "op": "eq",
+    "value": true
+   },
+   "problem": "端末が改造(脱獄)されています"
+  },
+  {
+   "id": "ios-update-manual",
+   "title": "iOS / iPadOS を 27.3 か 26.7.4 以上にした",
+   "platforms": [
+    "ios"
+   ],
+   "level": "high",
+   "why": "これより古い版には、すでに知られている穴が残っています。",
+   "fix": [
+    "「設定」→「一般」→「情報」で「iOS バージョン」を見る",
+    "古ければ「ソフトウェアアップデート」で更新し、「自動アップデート」もオンにする"
+   ],
+   "sources": [
+    "https://support.apple.com/150141",
+    "https://support.apple.com/en-ca/150142"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 30
+  },
+  {
+   "id": "ios-passcode",
+   "title": "パスコードと Face ID / Touch ID を使っている",
+   "platforms": [
+    "ios"
+   ],
+   "level": "high",
+   "why": "ロックが無いと、失くしたときに中を全部見られます。",
+   "fix": [
+    "「設定」→「Face ID とパスコード」で、6 桁以上のパスコードを設定する"
+   ],
+   "sources": [
+    "https://support.apple.com/guide/iphone/welcome/ios"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 180
+  },
+  {
+   "id": "ios-stolen",
+   "title": "「盗難デバイスの保護」をオンにした(iPhone)",
+   "platforms": [
+    "ios"
+   ],
+   "level": "medium",
+   "why": "パスコードを見られたうえで盗まれても、大事な設定を変えられにくくなります。",
+   "fix": [
+    "「設定」→「Face ID とパスコード」→「盗難デバイスの保護」をオンにする"
+   ],
+   "sources": [
+    "https://support.apple.com/HT212510"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 180
+  },
+  {
+   "id": "ios-profiles",
+   "title": "覚えのない構成プロファイルが無い",
+   "platforms": [
+    "ios"
+   ],
+   "level": "medium",
+   "why": "偽のプロファイルを入れさせて、通信をのぞいたり設定を変えたりする手口があります。",
+   "fix": [
+    "「設定」→「一般」→「VPN とデバイス管理」を開き、覚えのないものを消す"
+   ],
+   "sources": [
+    "https://support.apple.com/guide/iphone/welcome/ios"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 90
+  },
+  {
+   "id": "ios-find",
+   "title": "「探す」をオンにした",
+   "platforms": [
+    "ios"
+   ],
+   "level": "medium",
+   "why": "失くしたときに場所を調べ、遠くからロックや消去ができます。",
+   "fix": [
+    "「設定」→ 自分の名前 →「探す」をオンにする"
+   ],
+   "sources": [
+    "https://support.apple.com/guide/iphone/welcome/ios"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 180
+  },
+  {
+   "id": "mac-update",
+   "title": "macOS を最新にした",
+   "platforms": [
+    "macos"
+   ],
+   "level": "high",
+   "why": "古い版には、すでに知られている穴が残っています。",
+   "fix": [
+    "「システム設定」→「一般」→「ソフトウェアアップデート」を開く"
+   ],
+   "sources": [
+    "https://support.apple.com/100100"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 30
+  },
+  {
+   "id": "mac-filevault",
+   "title": "FileVault(ディスクの暗号化)をオンにした",
+   "platforms": [
+    "macos"
+   ],
+   "level": "medium",
+   "why": "失くしたときに、中のファイルを読まれるのを防ぎます。",
+   "fix": [
+    "「システム設定」→「プライバシーとセキュリティ」→「FileVault」をオンにする"
+   ],
+   "sources": [
+    "https://support.apple.com/guide/mac-help/welcome/mac"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 180
+  },
+  {
+   "id": "total-app-update",
+   "title": "総合アプリが最新の版である",
+   "platforms": [],
+   "level": "medium",
+   "why": "古い版には、直した不具合が残っています。",
+   "fix": [
+    "TOP の「更新する」を押す"
+   ],
+   "sources": [
+    "https://albelly.github.io/totalmanagement-login/app/"
+   ],
+   "added": "2026-12-24",
+   "when": {
+    "fact": "app.build",
+    "op": "gt",
+    "value": 0
+   },
+   "bad": {
+    "fact": "app.behind",
+    "op": "gt",
+    "value": 0
+   },
+   "problem": "総合アプリの新しい版があります"
+  },
+  {
+   "id": "mfa",
+   "title": "大事なアカウントに 2 段階認証(パスキー)を付けた",
+   "platforms": [],
+   "level": "high",
+   "why": "パスワードが漏れても、それだけでは入られなくなります。メール、銀行、証券、買い物、SNS から始めるのがおすすめです。",
+   "fix": [
+    "メール(Google / Apple / Microsoft)で、パスキーか認証アプリを設定する",
+    "銀行・証券・クレジットカード・SNS も同じようにする"
+   ],
+   "sources": [
+    "https://www.ipa.go.jp/security/",
+    "https://www.antiphishing.jp/"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 90
+  },
+  {
+   "id": "password-reuse",
+   "title": "パスワードを使い回していない",
+   "platforms": [],
+   "level": "high",
+   "why": "1 か所から漏れると、同じパスワードのところに全部入られます。",
+   "fix": [
+    "ブラウザーや端末のパスワード管理を使い、サイトごとに別のものにする",
+    "「スキャン」のタブで、流出していないかを確かめる"
+   ],
+   "sources": [
+    "https://www.ipa.go.jp/security/"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 90
+  },
+  {
+   "id": "backup",
+   "title": "大事なデータの控えを、別の場所に取っている",
+   "platforms": [],
+   "level": "medium",
+   "why": "ランサムウェアや故障で開けなくなっても、控えがあれば戻せます。つなぎっぱなしの外付けディスクは、一緒に壊されることがあります。",
+   "fix": [
+    "写真や書類を、クラウドか、ふだんは外しておくディスクに控える"
+   ],
+   "sources": [
+    "https://www.ipa.go.jp/security/",
+    "https://www.ipa.go.jp/security/anshin/heads-up/alert20261217.html"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 60
+  },
+  {
+   "id": "router",
+   "title": "Wi-Fi ルーターを更新し、初期パスワードを変えた",
+   "platforms": [],
+   "level": "medium",
+   "why": "ルーターが乗っ取られると、家の通信が全部のぞかれます。",
+   "fix": [
+    "ルーターの設定画面で、自動更新をオンにし、管理者のパスワードを変える",
+    "買ってから何年もたち、更新が出なくなっていたら買い替える"
+   ],
+   "sources": [
+    "https://www.ipa.go.jp/security/"
+   ],
+   "added": "2026-12-24",
+   "repeatDays": 180
+  }
+ ],
+ "links": {
+  "shorteners": [
+   "bit.ly",
+   "t.co",
+   "tinyurl.com",
+   "is.gd",
+   "cutt.ly",
+   "ow.ly",
+   "buff.ly",
+   "rebrand.ly",
+   "x.gd",
+   "00m.in",
+   "t.ly",
+   "qr.paps.jp"
+  ],
+  "riskyTlds": [
+   "top",
+   "xyz",
+   "icu",
+   "cyou",
+   "cfd",
+   "sbs",
+   "click",
+   "buzz",
+   "rest",
+   "bond",
+   "zip",
+   "mov",
+   "tk",
+   "ml",
+   "ga",
+   "cf",
+   "gq"
+  ],
+  "brands": [
+   {
+    "name": "Amazon",
+    "words": [
+     "amazon"
+    ],
+    "domains": [
+     "amazon.co.jp",
+     "amazon.com",
+     "amazon.jp",
+     "amazonaws.com",
+     "aboutamazon.com"
+    ]
+   },
+   {
+    "name": "楽天",
+    "words": [
+     "rakuten"
+    ],
+    "domains": [
+     "rakuten.co.jp",
+     "rakuten.com",
+     "rakuten-card.co.jp",
+     "rakuten-sec.co.jp",
+     "rakuten-bank.co.jp",
+     "rakuten.ne.jp"
+    ]
+   },
+   {
+    "name": "Apple",
+    "words": [
+     "apple",
+     "icloud"
+    ],
+    "domains": [
+     "apple.com",
+     "icloud.com"
+    ]
+   },
+   {
+    "name": "Google",
+    "words": [
+     "google",
+     "gmail"
+    ],
+    "domains": [
+     "google.com",
+     "google.co.jp",
+     "gmail.com",
+     "googleapis.com",
+     "googleblog.com",
+     "googleusercontent.com"
+    ]
+   },
+   {
+    "name": "Microsoft",
+    "words": [
+     "microsoft",
+     "outlook"
+    ],
+    "domains": [
+     "microsoft.com",
+     "live.com",
+     "outlook.com",
+     "office.com",
+     "microsoftonline.com"
+    ]
+   },
+   {
+    "name": "PayPay",
+    "words": [
+     "paypay"
+    ],
+    "domains": [
+     "paypay.ne.jp",
+     "paypay-bank.co.jp",
+     "paypay-card.co.jp",
+     "paypay-sec.co.jp"
+    ]
+   },
+   {
+    "name": "PayPal",
+    "words": [
+     "paypal"
+    ],
+    "domains": [
+     "paypal.com"
+    ]
+   },
+   {
+    "name": "メルカリ",
+    "words": [
+     "mercari"
+    ],
+    "domains": [
+     "mercari.com",
+     "mercari.jp",
+     "merpay.com"
+    ]
+   },
+   {
+    "name": "ヤマト運輸",
+    "words": [
+     "kuronekoyamato",
+     "yamato"
+    ],
+    "domains": [
+     "kuronekoyamato.co.jp",
+     "yamato-hd.co.jp"
+    ]
+   },
+   {
+    "name": "佐川急便",
+    "words": [
+     "sagawa"
+    ],
+    "domains": [
+     "sagawa-exp.co.jp"
+    ]
+   },
+   {
+    "name": "日本郵便",
+    "words": [
+     "japanpost"
+    ],
+    "domains": [
+     "japanpost.jp",
+     "jp-bank.japanpost.jp"
+    ]
+   },
+   {
+    "name": "三井住友",
+    "words": [
+     "smbc"
+    ],
+    "domains": [
+     "smbc.co.jp",
+     "smbc-card.com",
+     "smbcnikko.co.jp"
+    ]
+   },
+   {
+    "name": "三菱UFJ",
+    "words": [
+     "mufg"
+    ],
+    "domains": [
+     "mufg.jp",
+     "bk.mufg.jp",
+     "cr.mufg.jp"
+    ]
+   },
+   {
+    "name": "JCB",
+    "words": [
+     "jcb"
+    ],
+    "domains": [
+     "jcb.co.jp",
+     "jcb.jp"
+    ]
+   },
+   {
+    "name": "SBI証券",
+    "words": [
+     "sbisec"
+    ],
+    "domains": [
+     "sbisec.co.jp"
+    ]
+   },
+   {
+    "name": "野村證券",
+    "words": [
+     "nomura"
+    ],
+    "domains": [
+     "nomura.co.jp",
+     "nomura.com",
+     "nomuraholdings.com"
+    ]
+   },
+   {
+    "name": "国税庁・e-Tax",
+    "words": [
+     "etax"
+    ],
+    "domains": [
+     "nta.go.jp"
+    ]
+   },
+   {
+    "name": "えきねっと",
+    "words": [
+     "ekinet",
+     "eki-net"
+    ],
+    "domains": [
+     "eki-net.com"
+    ]
+   },
+   {
+    "name": "ETC利用照会",
+    "words": [
+     "etc-meisai"
+    ],
+    "domains": [
+     "etc-meisai.jp"
+    ]
+   },
+   {
+    "name": "LINE",
+    "words": [
+     "line"
+    ],
+    "domains": [
+     "line.me",
+     "line.biz",
+     "linecorp.com",
+     "lycorp.co.jp"
+    ]
+   },
+   {
+    "name": "Facebook",
+    "words": [
+     "facebook",
+     "instagram"
+    ],
+    "domains": [
+     "facebook.com",
+     "instagram.com",
+     "meta.com"
+    ]
+   }
+  ]
+ }
+}
