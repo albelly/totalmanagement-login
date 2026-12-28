@@ -1,19 +1,19 @@
 {
   "format": 1,
-  "version": 2026122806,
+  "version": 2026122808,
   "start": ["welcome", "account-why", "account-form"],
   "tutorial": [
     "tour", "home",
     "notes", "tasks", "events", "alarms", "ledger", "counter", "invest", "security",
     "safety",
-    "ai-about", "ai-access", "ai-pick", "ai-login-code", "ai-login-tips", "finish"
+    "ai-about", "ai-access", "ai-pick", "ai-login-auto", "ai-login-code", "ai-login-tips", "finish"
   ],
   "chapters": [
     { "id": "ai-claude", "section": "ai", "title": "Claude", "badge": "おすすめ", "summary": "無料プランでもつなげて、追加も編集もできます", "pages": ["claude-1", "claude-2", "claude-3", "ai-allow", "claude-use", "ai-check"] },
     { "id": "ai-muse", "section": "ai", "title": "Muse", "summary": "Meta の AI。スマホのアプリだけで設定できます", "pages": ["muse-1", "muse-2", "muse-3", "ai-allow", "ai-check"] },
     { "id": "ai-chatgpt", "section": "ai", "title": "ChatGPT", "summary": "会社向けプランが中心。個人のプランでは制限があります", "pages": ["chatgpt-1", "chatgpt-2", "chatgpt-3", "ai-allow", "chatgpt-use", "ai-check"] },
     { "id": "ai-gemini", "section": "ai", "title": "Gemini", "summary": "日本ではまだ使えないアカウントがあります", "pages": ["gemini-1", "gemini-2", "gemini-3", "ai-allow", "gemini-use", "ai-check"] },
-    { "id": "ai-tips", "section": "ai", "title": "AI ができること・見られる範囲", "summary": "機能ごとの範囲、頼み方の例、つなぐのをやめる方法", "pages": ["ai-about", "ai-access", "ai-limits", "ai-browser", "ai-login-code", "ai-login-tips", "ai-examples", "ai-stop"] },
+    { "id": "ai-tips", "section": "ai", "title": "AI ができること・見られる範囲", "summary": "機能ごとの範囲、頼み方の例、つなぐのをやめる方法", "pages": ["ai-about", "ai-access", "ai-limits", "ai-browser", "ai-login-auto", "ai-login-code", "ai-login-tips", "ai-examples", "ai-stop"] },
 
     { "id": "notes", "section": "module", "title": "メモ", "summary": "書く・分ける・探す", "pages": ["notes", "notes-write", "notes-find"] },
     { "id": "tasks", "section": "module", "title": "タスク", "summary": "やることと期限", "pages": ["tasks", "tasks-write"] },
@@ -24,7 +24,7 @@
     { "id": "invest", "section": "module", "title": "投資の学習", "summary": "教材と、仮のお金での練習", "pages": ["invest", "invest-more"] },
     { "id": "security", "section": "module", "title": "セキュリティ", "summary": "端末の診断と詐欺の確認", "pages": ["security", "security-fraud"] },
 
-    { "id": "app-account", "section": "app", "title": "アカウントとパスワード", "summary": "作り方、複数の切り替え、パスワード、AI 用のコード", "pages": ["account-why", "account-form", "account-mail", "account-switch", "account-password", "ai-login-code", "ai-login-tips"] },
+    { "id": "app-account", "section": "app", "title": "アカウントとパスワード", "summary": "作り方、複数の切り替え、パスワード、AI 用のコード", "pages": ["account-why", "account-form", "account-mail", "account-switch", "account-password", "ai-login-auto", "ai-login-code", "ai-login-tips"] },
     { "id": "app-home", "section": "app", "title": "TOP 画面", "summary": "泡の見方と動かし方", "pages": ["home"] },
     { "id": "app-safety", "section": "app", "title": "履歴と巻き戻し", "summary": "まちがえたときに元へ戻す", "pages": ["safety"] },
     { "id": "app-sync", "section": "app", "title": "端末と同期", "summary": "PC・Android・iPhone で同じデータを使う", "pages": ["sync"] }
@@ -256,31 +256,42 @@
       "title": "AI が自分のブラウザで開く場合",
       "image": "ai-browser.webp",
       "body": "Muse や Claude などには、AI 用のブラウザで Web 版を開いて、画面を見ながら操作できるものがあります。「つなぐ」方法とは、別のやり方です。",
-      "points": ["はじめのログインは自分で行うか、「AI 用のログインコード」(次のページ)を AI に渡します", "ログインした後は、あなたと同じことが全部できます", "AI がした操作も、履歴には「自分」と出ます"],
+      "points": ["はじめのログインは自分で行うか、AI に任せます(次のページ)。そのあとは、AI のブラウザが保存内容を消さない限り続きます", "ログインした後は、あなたと同じことが全部できます", "AI がした操作も、履歴には「自分」と出ます"],
       "note": "ふだんは「つなぐ」方法がおすすめです。早くて確実で、AI がしたことが履歴で分かります。パスワードは AI のチャットに書かないでください。"
     },
+    "ai-login-auto": {
+      "title": "AI が自分でログインする",
+      "image": "ai-login-auto.webp",
+      "body": "コネクタでつないだ AI なら、AI のブラウザがログアウトされても、自分で Web 版に入り直せます。鍵を覚えさせる必要はありません。",
+      "points": [
+        "TOP 画面の左上のメールアドレス →「アカウントの設定」→「AI 用のログインコード」を開きます",
+        "「つないだ AI が自分でログインする」をオンにして、いまのパスワードを入れます",
+        "AI に「総合管理のコネクタでログイン用リンクを作って、あなたのブラウザで開いて」と頼みます"
+      ],
+      "note": "リンクは1回使うと切れるので、覚えておく必要がありません。自分のブラウザを持たない AI では使えません。AI が操作を見つけられないときは、コネクタをつなぎ直してください。"
+    },
     "ai-login-code": {
-      "title": "AI 用のログインコード: 使い方",
+      "title": "つないでいない AI にはコードを渡す",
       "image": "ai-login-code.webp",
-      "body": "AI のブラウザがログアウトされても、控えておいたリンクを AI が開くだけで入り直せます。パスワードを教える必要はありません。",
+      "body": "コネクタでつないでいない AI には、ログイン用のリンクを渡します。パスワードを教える必要はありません。",
       "points": [
         "TOP 画面の左上のメールアドレス →「アカウントの設定」→「AI 用のログインコード」を開きます",
         "「コードを作る」を押し、AI の名前と、いまのパスワードを入れます",
-        "「文をコピー」を押して、AI のチャットに貼ります。「覚えておいて」と頼みます",
-        "ログアウトされていたら「控えたリンクでログインして」と頼みます"
+        "「文をコピー」を押して、AI のチャットに貼ります。同じ文を、自分でも人に見られない場所に控えておきます",
+        "ログアウトされていたら「前に送ったリンクでログインして」と頼みます。だめなら、控えた文をもう一度貼ります"
       ],
       "note": "コードを作るときのパスワードは、本人か確かめるためのものです。AI には渡りません。"
     },
     "ai-login-tips": {
-      "title": "AI 用のログインコード: 豆知識",
+      "title": "AI のログイン: 豆知識",
       "image": "ai-login-tips.webp",
       "body": "知っておくと安心な、ちょっとした補足です。",
       "points": [
-        "渡せる AI の数に上限はありません。AI ごとに作ると、1 つずつ止められます",
-        "同じコードで何度でも入れます。180 日使わないと切れます",
-        "要らなくなったら、同じ画面の「止める」を押します。パスワードを変えると全部止まります"
+        "つないだ AI のログインをやめるときは、スイッチをオフにします",
+        "コードは、渡す AI の数に上限はなく、何度でも使えます。180 日使わないと切れます",
+        "コードが要らなくなったら「止める」を押します。パスワードを変えると、スイッチもコードも全部止まります"
       ],
-      "note": "コードはアカウントの鍵です。持っている人は、あなたと同じように使えるので、信頼できる AI にだけ渡してください。AI によっては、覚えることや開くことを断る場合があります。"
+      "note": "ログインした AI は、あなたと同じように使えます。信頼できる AI にだけ許可してください。Muse のように、コードを覚えるのを断る AI もあります。そのときは、控えた文を貼り直してください。"
     },
     "ai-examples": {
       "title": "こんなふうに頼めます",
