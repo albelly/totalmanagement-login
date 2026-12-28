@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "version": 2026122804,
+  "version": 2026122805,
   "start": ["welcome", "account-why", "account-form"],
   "tutorial": [
     "tour", "home",
     "notes", "tasks", "events", "alarms", "ledger", "counter", "invest", "security",
     "safety",
-    "ai-about", "ai-access", "ai-pick", "finish"
+    "ai-about", "ai-access", "ai-pick", "ai-login-code", "finish"
   ],
   "chapters": [
     { "id": "ai-claude", "section": "ai", "title": "Claude", "badge": "おすすめ", "summary": "無料プランでもつなげて、追加も編集もできます", "pages": ["claude-1", "claude-2", "claude-3", "ai-allow", "claude-use", "ai-check"] },
@@ -261,6 +261,7 @@
     },
     "ai-login-code": {
       "title": "AI がログアウトされたときのコード",
+      "image": "ai-login-code.webp",
       "body": "AI のブラウザがログアウトされても、控えておいたリンクを AI が開くだけで入り直せます。パスワードを教える必要はありません。",
       "points": [
         "TOP 画面の左上のメールアドレス →「アカウントの設定」→「AI 用のログインコード」を開きます",
