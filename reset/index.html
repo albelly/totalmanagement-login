@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>パスワードを決め直す</title>
+<style>
+  :root { --bg:#f4f6fb; --card:#fff; --ink:#1c2333; --sub:#5b6478; --line:#dfe4ee; --main:#3b6cf6; --danger:#c0392b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12151c; --card:#1b202b; --ink:#eef1f7; --sub:#a3acbf; --line:#2c3444; --main:#7ea0ff; --danger:#ff8a7a; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; padding:16px;
+         background:var(--bg); color:var(--ink);
+         font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; line-height:1.7; }
+  main { width:100%; max-width:420px; background:var(--card); border:1px solid var(--line);
+         border-radius:16px; padding:24px; }
+  h1 { font-size:1.2rem; margin:0 0 12px; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--sub); font-size:.9rem; }
+  .who { font-weight:700; overflow-wrap:anywhere; }
+  ul { margin:0 0 16px; padding-left:1.2em; }
+  label { display:block; font-size:.9rem; margin:12px 0 4px; }
+  input { width:100%; padding:10px 12px; font-size:1rem; border:1px solid var(--line);
+          border-radius:10px; background:transparent; color:inherit; }
+  .row { display:flex; gap:12px; margin-top:20px; }
+  button { flex:1; padding:12px; font-size:1rem; border-radius:10px; border:1px solid var(--line);
+           background:transparent; color:inherit; cursor:pointer; }
+  button.main { background:var(--main); border-color:var(--main); color:#fff; font-weight:700; }
+  button:disabled { opacity:.5; cursor:default; }
+  .error { color:var(--danger); min-height:1.7em; margin-top:12px; overflow-wrap:anywhere; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <section id="loading"><p>確認しています…</p></section>
+
+  <section id="ask" hidden>
+    <h1>パスワードを決め直す</h1>
+    <p class="sub" id="ask-note">登録したメールアドレスに、新しいパスワードを決めるためのリンクを送ります。</p>
+    <form id="ask-form">
+      <label for="email">メールアドレス</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <div class="row"><button class="main" type="submit">メールを送る</button></div>
+    </form>
+  </section>
+
+  <section id="set" hidden>
+    <h1>新しいパスワード</h1>
+    <p class="sub"><span class="who" id="me"></span> のパスワードを決めます。</p>
+    <form id="set-form">
+      <input id="user" type="email" autocomplete="username" hidden>
+      <label for="password">新しいパスワード(8文字以上)</label>
+      <input id="password" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="again">新しいパスワード(確認)</label>
+      <input id="again" type="password" autocomplete="new-password" minlength="8" required>
+      <div class="row"><button class="main" type="submit">このパスワードにする</button></div>
+    </form>
+  </section>
+
+  <section id="done" hidden>
+    <h1 id="done-title"></h1>
+    <p id="done-text"></p>
+    <p id="done-link" hidden><a href="../app/">Web 版を開く</a></p>
+  </section>
+
+  <p class="error" id="error" role="alert"></p>
+</main>
+
+<script type="module">
+  import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm'
+
+  // 公開用のキー(アプリに入っているものと同じ)。管理者用のキーはここに置かない。
+  // このページのログインは覚えない(Web 版のログインにも触れない)
+  const supabase = createClient(
+    'https://ltrdjuduwtxqeljbfuqf.supabase.co',
+    'sb_publishable_FCXPSkwWxIVeIMcE8XJiaA_WJWT3TRH',
+    { auth: { flowType: 'implicit', persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'password-reset' } },
+  )
+
+  const $ = (id) => document.getElementById(id)
+  const show = (id) => {
+    for (const name of ['loading', 'ask', 'set', 'done']) $(name).hidden = name !== id
+  }
+  const fail = (message) => { $('error').textContent = message }
+  const busy = (on) => { for (const b of document.querySelectorAll('button')) b.disabled = on }
+  const finish = (title, text, link = false) => {
+    $('done-title').textContent = title
+    $('done-text').textContent = text
+    $('done-link').hidden = !link
+    show('done')
+  }
+
+  async function load() {
+    const link = new URLSearchParams(location.hash.slice(1))
+    // リンクの中の鍵を、履歴や画面に残さない
+    history.replaceState(null, '', location.pathname)
+    const access_token = link.get('access_token')
+    const refresh_token = link.get('refresh_token')
+    if (link.get('error_code') || link.get('error')) {
+      $('ask-note').textContent = 'このリンクは期限切れか、もう使われています。もう一度メールを送ってください。'
+    }
+    if (!access_token || !refresh_token) { show('ask'); return }
+    const { data, error } = await supabase.auth.setSession({ access_token, refresh_token })
+    if (error || !data.user) {
+      $('ask-note').textContent = 'このリンクは使えませんでした。もう一度メールを送ってください。'
+      show('ask')
+      return
+    }
+    $('me').textContent = data.user.email
+    $('user').value = data.user.email
+    show('set')
+  }
+
+  $('ask-form').addEventListener('submit', async (event) => {
+    event.preventDefault()
+    busy(true); fail('')
+    const email = $('email').value.trim()
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })
+    busy(false)
+    if (error) {
+      fail(/not.authorized/.test(`${error.code} ${error.message}`)
+        ? 'メールを送る準備がまだできていません。このアプリをすすめてくれた人に知らせてください。'
+        : error.status === 429
+          ? 'いま混み合っています。しばらく待ってから、もう一度お試しください。'
+          : 'メールを送れませんでした。通信状態を確かめて、もう一度お試しください。')
+      return
+    }
+    finish('メールを確かめてください', `${email} が登録されていれば、メールが届きます。中のリンクを押すと、新しいパスワードを決められます。届かないときは、迷惑メールの中を見てください。`)
+  })
+
+  $('set-form').addEventListener('submit', async (event) => {
+    event.preventDefault()
+    fail('')
+    const password = $('password').value
+    if (password !== $('again').value) { fail('2つのパスワードが違います。同じものを入れてください。'); return }
+    busy(true)
+    const { error } = await supabase.auth.updateUser({ password })
+    busy(false)
+    if (error) {
+      fail(error.code === 'same_password'
+        ? '前と同じパスワードです。このパスワードでログインするか、別のものを決めてください。'
+        : error.code === 'weak_password'
+          ? 'このパスワードは見破られやすいため使えません。別のものにしてください。'
+          : `決められませんでした。もう一度お試しください。(${error.message})`)
+      return
+    }
+    $('password').value = $('again').value = ''
+    await supabase.auth.signOut({ scope: 'local' }).catch(() => {})
+    finish('新しいパスワードに変わりました', 'アプリに戻って、新しいパスワードでログインしてください。', true)
+  })
+
+  load().catch(() => { show('ask'); fail('読み込みに失敗しました。ページを開き直してください。') })
+</script>
+</body>
+</html>

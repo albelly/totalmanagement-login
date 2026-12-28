@@ -3,6 +3,10 @@
 総合管理アプリを AI(Claude / ChatGPT など)からつなぐときに開く、ログインと許可の画面です。
 元のファイルはアプリ本体のリポジトリの `consent/index.html` にあります。
 
+## パスワードの再設定(`reset/`)
+
+再設定のメールから開くページです。元のファイルはアプリ本体の `consent/reset.html` にあります。
+
 ## 紹介サイト(`start/`)
 
 友だちに教えるためのページです。https://albelly.github.io/totalmanagement-login/start/
