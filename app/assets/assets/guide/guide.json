@@ -1,19 +1,19 @@
 {
   "format": 1,
-  "version": 2026122702,
+  "version": 2026122802,
   "start": ["welcome", "account-why", "account-form"],
   "tutorial": [
     "tour", "home",
     "notes", "tasks", "events", "alarms", "ledger", "counter", "invest", "security",
     "safety",
-    "ai-about", "ai-pick", "finish"
+    "ai-about", "ai-access", "ai-pick", "finish"
   ],
   "chapters": [
     { "id": "ai-claude", "section": "ai", "title": "Claude", "badge": "おすすめ", "summary": "無料プランでもつなげて、追加も編集もできます", "pages": ["claude-1", "claude-2", "claude-3", "ai-allow", "claude-use", "ai-check"] },
     { "id": "ai-muse", "section": "ai", "title": "Muse", "summary": "Meta の AI。スマホのアプリだけで設定できます", "pages": ["muse-1", "muse-2", "muse-3", "ai-allow", "ai-check"] },
     { "id": "ai-chatgpt", "section": "ai", "title": "ChatGPT", "summary": "会社向けプランが中心。個人のプランでは制限があります", "pages": ["chatgpt-1", "chatgpt-2", "chatgpt-3", "ai-allow", "chatgpt-use", "ai-check"] },
     { "id": "ai-gemini", "section": "ai", "title": "Gemini", "summary": "日本ではまだ使えないアカウントがあります", "pages": ["gemini-1", "gemini-2", "gemini-3", "ai-allow", "gemini-use", "ai-check"] },
-    { "id": "ai-tips", "section": "ai", "title": "頼み方の例", "summary": "AI にできること・できないこと、つなぐのをやめる方法", "pages": ["ai-about", "ai-examples", "ai-limits", "ai-stop"] },
+    { "id": "ai-tips", "section": "ai", "title": "AI ができること・見られる範囲", "summary": "機能ごとの範囲、頼み方の例、つなぐのをやめる方法", "pages": ["ai-about", "ai-access", "ai-limits", "ai-browser", "ai-examples", "ai-stop"] },
 
     { "id": "notes", "section": "module", "title": "メモ", "summary": "書く・分ける・探す", "pages": ["notes", "notes-write", "notes-find"] },
     { "id": "tasks", "section": "module", "title": "タスク", "summary": "やることと期限", "pages": ["tasks", "tasks-write"] },
@@ -160,7 +160,7 @@
       "image": "counter.webp",
       "body": "大きなボタンを押して数えます。",
       "points": ["「記録」で、その時の数を残せます", "「リセット」で 0 に戻ります"],
-      "note": "数はこの端末の中だけに残ります。ほかの端末や AI からは見えません。"
+      "note": "数は端末ごとに残ります。AI とつなぐと、「カウンターを 1 増やして」のように頼めます。"
     },
 
     "invest": {
@@ -210,7 +210,7 @@
       "image": "ai-about.webp",
       "body": "いつも使っている AI に話しかけるだけで、このアプリの中身を見たり、書いたりしてもらえます。",
       "points": ["「牛乳を買うってメモしといて」", "「今日のタスクを教えて」", "「金曜の 19 時に飲み会の予定を入れて」"],
-      "note": "AI が見られるのは、あなたが許可したあなたのデータだけです。AI が変えたものは履歴に残り、元に戻せます。"
+      "note": "AI が変えたメモや予定などは履歴に残り、元に戻せます。どこまで見られるかは、次のページで説明します。"
     },
     "ai-pick": {
       "kind": "ai-picker",
@@ -233,17 +233,31 @@
       "copy": { "label": "AI に送る文", "text": "総合管理アプリに「AI とつながった」とメモして" },
       "note": "AI が「できません」と答えるときは、新しいチャットを開き、この連携がオンになっているかを確かめてから、もう一度送ってください。"
     },
+    "ai-access": {
+      "title": "AI はどこまで見られるの？",
+      "image": "ai-access-2.webp",
+      "body": "ログインの ID とパスワードのほかは、アプリのほとんど全部を見たり、変えたりできます。",
+      "points": ["メモ・タスク・予定・家計簿・タイマー・履歴は、いつでも見る・足す・直す・消すができます", "設定、タイマーの開始と停止、カウンター、投資の学習、スキャンは、アプリを開いている端末に頼みます", "閉じている端末は、次に開いたときに動きます(設定は 2 日以内、操作は 10 分以内)"],
+      "note": "設定などを頼むには、アプリを新しい版にしてください。ほかの人のデータは見られませんが、参加している共有カレンダーは見られ、変えると相手の画面にも出ます。AI が読んだ内容は、その AI の会社にも送られます。"
+    },
+    "ai-browser": {
+      "title": "AI が自分のブラウザで開く場合",
+      "image": "ai-browser.webp",
+      "body": "Muse や Claude などには、AI 用のブラウザで Web 版を開いて、画面を見ながら操作できるものがあります。「つなぐ」方法とは、別のやり方です。",
+      "points": ["ログインは、自分で行う必要があることがあります", "ログインした後は、あなたと同じことが全部できます", "AI がした操作も、履歴には「自分」と出ます"],
+      "note": "ふだんは「つなぐ」方法がおすすめです。早くて確実で、AI がしたことが履歴で分かります。パスワードは AI のチャットに書かないでください。"
+    },
     "ai-examples": {
       "title": "こんなふうに頼めます",
       "image": "ai-about.webp",
       "body": "ふだんの言葉で大丈夫です。",
-      "points": ["メモ:「今の話を要点だけメモしておいて」", "タスク:「洗濯のタスク、終わったから完了にして」", "予定:「来週の空いている日を教えて」", "家計簿:「コンビニで 580 円使ったのを付けておいて」", "セキュリティ:「スマホの診断の結果を見て、直すところを教えて」"]
+      "points": ["メモ:「今の話を要点だけメモしておいて」", "タスク:「洗濯のタスク、終わったから完了にして」", "予定:「来週の空いている日を教えて」", "家計簿:「コンビニで 580 円使ったのを付けておいて」", "タイマー:「3 分のタイマーを作って、はじめて」", "設定:「カレンダーをダークモードにして、週の始まりを月曜にして」", "セキュリティ:「スマホの診断の結果を見て、直すところを教えて」"]
     },
     "ai-limits": {
       "title": "AI にできないこと",
-      "body": "次のものは、AI からは動かせません。",
-      "points": ["タイマーとカウンターの操作", "投資の学習の記録を見ること", "カレンダーへの招待や、公開の設定", "端末の設定を変えること(セキュリティは診断と案内だけです)"],
-      "note": "AI は聞きまちがえることがあります。大事な予定や金額は、アプリでも確かめてください。"
+      "body": "つないだ AI からは、次のことはできません。",
+      "points": ["ログインのメールアドレスとパスワードを見ること、変えること、ログアウト", "相場データなど、ほかのサービスの鍵やパスワードを見ること、変えること", "本物の株や FX の注文(投資の学習は、仮想のお金だけです)", "スマホや PC そのものの設定を変えること(設定の画面を開くところまでです)", "通知やカレンダーの許可、背景の写真を選ぶこと"],
+      "note": "AI は聞きまちがえることがあります。大事な予定や金額は、アプリでも確かめてください。設定・カウンター・投資の記録の変更は、履歴の巻き戻しでは元に戻りません。"
     },
     "ai-stop": {
       "title": "つなぐのをやめるとき",
@@ -291,14 +305,15 @@
       "title": "Muse: この文を送る",
       "image": "muse-2.webp",
       "body": "Muse では、チャットで頼むとつなぐ準備をしてくれます。下の文をコピーして、そのまま送ってください。",
-      "copy": { "label": "Muse に送る文", "text": "カスタムコネクターを作成してください。\n名前: 総合管理\n接続先(リモート MCP、Streamable HTTP): https://ltrdjuduwtxqeljbfuqf.supabase.co/functions/v1/mcp\n認証: OAuth(動的クライアント登録、PKCE S256)" }
+      "copy": { "label": "Muse に送る文", "text": "カスタムコネクターを作成してください。\n名前: 総合管理\n接続先(リモート MCP、Streamable HTTP): https://ltrdjuduwtxqeljbfuqf.supabase.co/functions/v1/mcp\n認証: OAuth(認可コード + PKCE S256)\nクライアントID: f68d2646-101a-4ea6-9ca3-83a6db2a2ce6(登録済みなので、この値をそのまま使う。私に入力を求めない)\nクライアントシークレット: なし(token_endpoint_auth_method は none)\n認可エンドポイント: https://ltrdjuduwtxqeljbfuqf.supabase.co/auth/v1/oauth/authorize\nトークンエンドポイント: https://ltrdjuduwtxqeljbfuqf.supabase.co/auth/v1/oauth/token\nリダイレクトURI: https://agent.meta.ai/api/hatch/oauth/callback" }
     },
     "muse-3": {
       "title": "Muse: 「追加」を押す",
       "image": "muse-3.webp",
       "body": "返事の下に「カスタムコネクターを追加」が出ます。",
-      "points": ["「追加」を押します", "確認が出たら「続ける」を押します。このアプリの許可画面が開きます"],
-      "note": "パスワードは、開いた許可画面にだけ入れてください。Muse のチャットには書かないでください。"
+      "points": ["「追加」を押します", "もし「クライアントID」の欄が空なら、下の番号を貼り付けます(だれでも同じ番号です)", "確認が出たら「続ける」を押します。このアプリの許可画面が開きます"],
+      "copy": { "label": "クライアントID", "text": "f68d2646-101a-4ea6-9ca3-83a6db2a2ce6" },
+      "note": "クライアントIDは Muse を見分ける番号で、秘密ではありません。パスワードは、開いた許可画面にだけ入れてください。Muse のチャットには書かないでください。"
     },
 
     "chatgpt-1": {
