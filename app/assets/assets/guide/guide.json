@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 2026122803,
+  "version": 2026122804,
   "start": ["welcome", "account-why", "account-form"],
   "tutorial": [
     "tour", "home",
@@ -13,7 +13,7 @@
     { "id": "ai-muse", "section": "ai", "title": "Muse", "summary": "Meta の AI。スマホのアプリだけで設定できます", "pages": ["muse-1", "muse-2", "muse-3", "ai-allow", "ai-check"] },
     { "id": "ai-chatgpt", "section": "ai", "title": "ChatGPT", "summary": "会社向けプランが中心。個人のプランでは制限があります", "pages": ["chatgpt-1", "chatgpt-2", "chatgpt-3", "ai-allow", "chatgpt-use", "ai-check"] },
     { "id": "ai-gemini", "section": "ai", "title": "Gemini", "summary": "日本ではまだ使えないアカウントがあります", "pages": ["gemini-1", "gemini-2", "gemini-3", "ai-allow", "gemini-use", "ai-check"] },
-    { "id": "ai-tips", "section": "ai", "title": "AI ができること・見られる範囲", "summary": "機能ごとの範囲、頼み方の例、つなぐのをやめる方法", "pages": ["ai-about", "ai-access", "ai-limits", "ai-browser", "ai-examples", "ai-stop"] },
+    { "id": "ai-tips", "section": "ai", "title": "AI ができること・見られる範囲", "summary": "機能ごとの範囲、頼み方の例、つなぐのをやめる方法", "pages": ["ai-about", "ai-access", "ai-limits", "ai-browser", "ai-login-code", "ai-examples", "ai-stop"] },
 
     { "id": "notes", "section": "module", "title": "メモ", "summary": "書く・分ける・探す", "pages": ["notes", "notes-write", "notes-find"] },
     { "id": "tasks", "section": "module", "title": "タスク", "summary": "やることと期限", "pages": ["tasks", "tasks-write"] },
@@ -24,7 +24,7 @@
     { "id": "invest", "section": "module", "title": "投資の学習", "summary": "教材と、仮のお金での練習", "pages": ["invest", "invest-more"] },
     { "id": "security", "section": "module", "title": "セキュリティ", "summary": "端末の診断と詐欺の確認", "pages": ["security", "security-fraud"] },
 
-    { "id": "app-account", "section": "app", "title": "アカウントとパスワード", "summary": "作り方、複数の切り替え、パスワードの変更と再設定", "pages": ["account-why", "account-form", "account-mail", "account-switch", "account-password"] },
+    { "id": "app-account", "section": "app", "title": "アカウントとパスワード", "summary": "作り方、複数の切り替え、パスワード、AI 用のコード", "pages": ["account-why", "account-form", "account-mail", "account-switch", "account-password", "ai-login-code"] },
     { "id": "app-home", "section": "app", "title": "TOP 画面", "summary": "泡の見方と動かし方", "pages": ["home"] },
     { "id": "app-safety", "section": "app", "title": "履歴と巻き戻し", "summary": "まちがえたときに元へ戻す", "pages": ["safety"] },
     { "id": "app-sync", "section": "app", "title": "端末と同期", "summary": "PC・Android・iPhone で同じデータを使う", "pages": ["sync"] }
@@ -66,7 +66,7 @@
       "title": "パスワードを変える・決め直す",
       "body": "設定の「アカウント」から変えられます。忘れたときは、メールで決め直せます。",
       "points": ["変えるとき: 設定 →「アカウント」→「パスワードを変える」。いまのパスワードも入れます", "忘れたとき: ログイン画面の「パスワードを忘れた」を押して、届いたメールのリンクを開きます", "開いたページで新しいパスワードを決めて、アプリに戻ってログインします"],
-      "note": "変えたあとは、ほかの端末や、つないだ AI で、もう一度ログインが必要になることがあります。メールが見つからないときは、迷惑メールの中を見てください。"
+      "note": "変えたあとは、ほかの端末や、つないだ AI で、もう一度ログインが必要になることがあります。AI 用のログインコードは止まるので、作り直してください。メールが見つからないときは、迷惑メールの中を見てください。"
     },
     "tour": {
       "title": "使い方を見てみましょう",
@@ -256,8 +256,19 @@
       "title": "AI が自分のブラウザで開く場合",
       "image": "ai-browser.webp",
       "body": "Muse や Claude などには、AI 用のブラウザで Web 版を開いて、画面を見ながら操作できるものがあります。「つなぐ」方法とは、別のやり方です。",
-      "points": ["ログインは、はじめに自分で行います。そのあとは、AI のブラウザが保存内容を消さない限り続きます", "ログインした後は、あなたと同じことが全部できます", "AI がした操作も、履歴には「自分」と出ます"],
+      "points": ["はじめのログインは自分で行うか、「AI 用のログインコード」(次のページ)を AI に渡します", "ログインした後は、あなたと同じことが全部できます", "AI がした操作も、履歴には「自分」と出ます"],
       "note": "ふだんは「つなぐ」方法がおすすめです。早くて確実で、AI がしたことが履歴で分かります。パスワードは AI のチャットに書かないでください。"
+    },
+    "ai-login-code": {
+      "title": "AI がログアウトされたときのコード",
+      "body": "AI のブラウザがログアウトされても、控えておいたリンクを AI が開くだけで入り直せます。パスワードを教える必要はありません。",
+      "points": [
+        "TOP 画面の左上のメールアドレス →「アカウントの設定」→「AI 用のログインコード」を開きます",
+        "「コードを作る」を押し、AI の名前と、いまのパスワードを入れます",
+        "「文をコピー」を押して、AI のチャットに貼ります。「覚えておいて」と頼みます",
+        "ログアウトされていたら「控えたリンクでログインして」と頼みます"
+      ],
+      "note": "コードを持っている人は、あなたと同じように使えます。信頼できる AI にだけ渡してください。要らなくなったら同じ画面で止められます。パスワードを変えると全部止まります。AI によっては、覚えることや開くことを断る場合があります。"
     },
     "ai-examples": {
       "title": "こんなふうに頼めます",

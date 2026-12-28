@@ -15,6 +15,25 @@
     the `--base-href` argument provided to `flutter build`.
   -->
   <base href="/totalmanagement-login/app/">
+  <script>
+    // AI 用のログインリンク(#ai-login=コード)。アプリが画面の行き先と読み違える前にコードを受け取り、
+    // アドレス欄と履歴から消す。開いたままのタブで押されたときは、読み込み直す。
+    (function () {
+      function take() {
+        var m = /^#ai-login=([\w-]+)$/.exec(location.hash);
+        if (!m) return false;
+        history.replaceState(null, '', location.pathname + location.search);
+        try { sessionStorage.setItem('ai-login', m[1]); } catch (e) {}
+        return true;
+      }
+      take();
+      addEventListener('popstate', function (event) {
+        if (!take()) return;
+        event.stopImmediatePropagation();
+        location.reload();
+      }, true);
+    })();
+  </script>
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
