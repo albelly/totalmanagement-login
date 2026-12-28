@@ -47,6 +47,7 @@
       <input id="password" type="password" autocomplete="current-password" required>
       <div class="row"><button class="main" type="submit">ログイン</button></div>
     </form>
+    <p class="sub" style="margin-top:16px"><a href="reset/" target="_blank" rel="noopener">パスワードを忘れた</a></p>
   </section>
 
   <section id="consent" hidden>
@@ -75,10 +76,13 @@
   import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm'
 
   // 公開用のキー(アプリに入っているものと同じ)。管理者用のキーはここに置かない。
-  const supabase = createClient(
-    'https://ltrdjuduwtxqeljbfuqf.supabase.co',
-    'sb_publishable_FCXPSkwWxIVeIMcE8XJiaA_WJWT3TRH',
-  )
+  const url = 'https://ltrdjuduwtxqeljbfuqf.supabase.co'
+  const key = 'sb_publishable_FCXPSkwWxIVeIMcE8XJiaA_WJWT3TRH'
+  // app は、同じブラウザで開いている Web 版のログイン。読むだけで、ログアウトや入れ替えはしない
+  // (すると Web 版までログアウトしてしまう)。この画面でログインした分は own に分けて持つ。
+  const app = createClient(url, key)
+  const own = createClient(url, key, { auth: { storageKey: 'consent-auth' } })
+  let supabase = app
 
   const $ = (id) => document.getElementById(id)
   const show = (id) => {
@@ -96,7 +100,11 @@
       finish('このページは、AI(Claude や ChatGPT など)から総合管理アプリをつなぐときに開かれます。')
       return
     }
-    const { data: session } = await supabase.auth.getSession()
+    let { data: session } = await supabase.auth.getSession()
+    if (!session.session && supabase === app) {
+      supabase = own
+      session = (await supabase.auth.getSession()).data
+    }
     if (!session.session) { show('login'); return }
 
     const { data, error } = await supabase.auth.oauth.getAuthorizationDetails(authorizationId)
@@ -116,6 +124,7 @@
   $('login-form').addEventListener('submit', async (event) => {
     event.preventDefault()
     busy(true); fail('')
+    supabase = own
     const { error } = await supabase.auth.signInWithPassword({
       email: $('email').value.trim(),
       password: $('password').value,
@@ -140,7 +149,7 @@
 
   $('switch').addEventListener('click', async (event) => {
     event.preventDefault()
-    await supabase.auth.signOut({ scope: 'local' })
+    supabase = own
     show('login')
   })
 
