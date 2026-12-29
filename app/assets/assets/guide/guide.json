@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 2026122901,
+  "version": 2026122907,
   "start": ["welcome", "account-why", "account-form"],
   "tutorial": [
     "tour", "home",
@@ -22,7 +22,7 @@
     { "id": "ledger", "section": "module", "title": "家計簿", "summary": "収入と支出、予算、まとめ", "pages": ["ledger", "ledger-write", "ledger-more"] },
     { "id": "counter", "section": "module", "title": "カウンター", "summary": "大きなボタンで数える", "pages": ["counter"] },
     { "id": "invest", "section": "module", "title": "投資の学習", "summary": "教材と、仮のお金での練習", "pages": ["invest", "invest-more"] },
-    { "id": "security", "section": "module", "title": "セキュリティ", "summary": "端末の診断と詐欺の確認", "pages": ["security", "security-fraud"] },
+    { "id": "security", "section": "module", "title": "セキュリティ", "summary": "端末の診断、詐欺の確認、守る道具", "pages": ["security", "security-fraud", "security-protect", "security-always", "security-vault"] },
 
     { "id": "app-account", "section": "app", "title": "アカウントとパスワード", "summary": "作り方、複数の切り替え、パスワード、AI 用のコード", "pages": ["account-why", "account-form", "account-mail", "account-switch", "account-password", "ai-login-auto", "ai-login-code", "ai-login-tips"] },
     { "id": "app-home", "section": "app", "title": "TOP 画面", "summary": "泡の見方と動かし方", "pages": ["home"] },
@@ -191,16 +191,37 @@
 
     "security": {
       "title": "セキュリティ",
-      "image": "security.webp",
+      "image": "security-2.webp",
       "body": "この端末の安全を確かめ、直し方を案内します。",
-      "points": ["「診断する」を押すと、気をつけるところが並びます", "Android と Windows のアプリ版は自動で調べます", "iPhone や Web 版では、自分で確かめる項目が出ます"]
+      "points": ["「診断する」を押すと、気をつけるところが並びます", "Android と Windows のアプリ版は自動で調べます", "iPhone や Web 版では、自分で確かめる項目が出ます", "Android は「スキャン」の「アプリを一つずつ点検」で、情報を外へ漏らすおそれのあるアプリを、理由つきで高い順に並べます", "「スキャン」では、遠隔操作のアプリや、アプリの権限、通知を許したサイト(Windows)の一覧も見られます"]
     },
     "security-fraud": {
       "title": "あやしい連絡を確かめる",
-      "image": "security-fraud.webp",
+      "image": "security-fraud-3.webp",
       "body": "「詐欺・流出」では、届いたメッセージやリンクがあやしくないかを調べられます。",
-      "points": ["気になる文やリンクを貼り付けて調べます", "パスワードが流出していないかも確かめられます", "「ニュース」には、毎日のセキュリティのニュースが並びます"],
+      "points": ["気になる文やリンクを貼り付けるか、QR コードの写真を選んで調べます。Android は、ほかのアプリの「共有」で「詐欺か調べる」を選んでも調べられます", "はじめての通販サイトは、いつできたサイトかも分かります", "知らない電話番号も、どこからの電話かを調べられます", "「予定を調べる」で、カレンダーに入りこんだ怪しい予定を探せます", "パスワードとメールアドレスの流出を確かめ、新しいパスワードも作れます", "「AI や人に送る前の確認」は、文に混ざったカード番号などを伏せます"],
       "note": "結果は目安です。「あやしいところは見つからない」と出ても、お金や暗証番号を求められたら、相手の公式の窓口で確かめてください。"
+    },
+    "security-protect": {
+      "title": "「守る」の道具",
+      "image": "security-protect.webp",
+      "body": "お金の操作の前や、写真を送る前に使う道具がそろっています。",
+      "points": ["「お金の操作の前の確認」は、遠隔操作や鍵の無い Wi-Fi が無いかを調べます", "「家のネットワークの点検」は、同じ Wi-Fi の機器を探します", "「写真の位置情報を消す」は、撮った場所を取り除いた写真を作ります", "「このアプリのロック」で、開くときに指紋や PIN を求めます", "「端末の無料機能で守る」に、VPN や子どもの見守り、なくした端末の探し方があります"],
+      "note": "端末によって出る道具が違います。Windows はフォルダーの控え、ファイルの整理と完全削除も使えます。"
+    },
+    "security-always": {
+      "title": "いつも見張る設定",
+      "image": "security-always.webp",
+      "body": "1 回オンにすると、ずっと働く守りです。「守る」の中にあります。",
+      "points": ["「届いた連絡を自動で見張る」(Android)は、SMS・LINE・メールの通知から詐欺を見つけて知らせます", "「迷惑電話を止める」(Android)は、海外・非通知・自分で足した番号を止めます", "「いつも働く守り」(Windows)は、危険なサイトやランサムウェアを止めます", "「危険なサイトと広告を止める」に、端末ごとの設定のしかたがあります"],
+      "note": "Android で「制限付き設定」と出たら、端末の「設定」→「アプリ」→「総合管理」の右上の「︙」から許可してください。届いた文は端末の中だけで調べます。"
+    },
+    "security-vault": {
+      "title": "暗号化した金庫",
+      "image": "security-vault.webp",
+      "body": "パスワード・カード・写真などを、合言葉で暗号化して端末の中にしまえます。",
+      "points": ["「守る」の「金庫を開く」から、10 文字以上の合言葉を決めます", "右下の + でしまいます(ファイルは 1 つ 200 MB まで)。ブラウザーのパスワード(CSV)も読み込めます", "同じパスワードや短いパスワードがあると知らせます", "端末が壊れたときのため、右上から控えを保存してください"],
+      "note": "合言葉を忘れると、誰にも開けられません。AI にも中身は見えません。Google の控えにも入れないので、機種を変えるときは「控えを保存する」で移してください。Web 版では使えません。"
     },
 
     "safety": {
