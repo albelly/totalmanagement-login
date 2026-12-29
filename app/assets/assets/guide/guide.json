@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 2026122907,
+  "version": 2026122908,
   "start": ["welcome", "account-why", "account-form"],
   "tutorial": [
     "tour", "home",
@@ -25,7 +25,7 @@
     { "id": "security", "section": "module", "title": "セキュリティ", "summary": "端末の診断、詐欺の確認、守る道具", "pages": ["security", "security-fraud", "security-protect", "security-always", "security-vault"] },
 
     { "id": "app-account", "section": "app", "title": "アカウントとパスワード", "summary": "作り方、複数の切り替え、パスワード、AI 用のコード", "pages": ["account-why", "account-form", "account-mail", "account-switch", "account-password", "ai-login-auto", "ai-login-code", "ai-login-tips"] },
-    { "id": "app-home", "section": "app", "title": "TOP 画面", "summary": "泡の見方と動かし方", "pages": ["home"] },
+    { "id": "app-home", "section": "app", "title": "TOP 画面とオープニング", "summary": "泡の見方と動かし方、起動のときの動画", "pages": ["home", "opening"] },
     { "id": "app-safety", "section": "app", "title": "履歴と巻き戻し", "summary": "まちがえたときに元へ戻す", "pages": ["safety"] },
     { "id": "app-sync", "section": "app", "title": "端末と同期", "summary": "PC・Android・iPhone で同じデータを使う", "pages": ["sync"] }
   ],
@@ -80,6 +80,12 @@
       "image": "home.webp",
       "body": "ひとつの泡が、ひとつの機能です。",
       "points": ["泡を押すと、その機能が開きます", "中の数字は、未完了のタスクや今日の予定などの数です。数が増えると泡も大きくなります", "左下の本のアイコンで使い方、右上の歯車で設定、左上のメールアドレスでアカウントの切り替えが開きます"]
+    },
+    "opening": {
+      "title": "起動のときのオープニング",
+      "body": "アプリを開くと短い動画が流れ、最後のシャボン玉から、あなたの TOP 画面の泡が出てきます。",
+      "points": ["画面を押すと、いつでもとばせます", "毎回は見なくてよいときは、設定の「オープニングを再生する」をオフにします", "アプリ版は音が出ます。Web 版は音なしです"],
+      "note": "端末の設定で「視差効果を減らす」「アニメーションを減らす」をオンにしていると、オープニングは出ません。"
     },
 
     "notes": {
