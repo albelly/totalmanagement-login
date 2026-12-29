@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "version": 2026122932,
+  "version": 2026122933,
   "start": ["welcome", "account-why", "account-form"],
   "tutorial": [
     "tour", "home",
@@ -23,8 +23,8 @@
     { "id": "counter", "section": "module", "title": "カウンター", "summary": "大きなボタンで数える", "pages": ["counter"] },
     { "id": "invest", "section": "module", "title": "投資の学習", "summary": "教材と、仮のお金での練習", "pages": ["invest", "invest-more"] },
     { "id": "security", "section": "module", "title": "セキュリティ", "summary": "端末の診断、詐欺の確認、守る道具", "pages": ["security", "security-fraud", "security-protect", "security-always", "security-vault"] },
-    { "id": "community", "section": "module", "title": "コミュニティ", "summary": "友達・グループ・AI の一覧", "pages": ["community", "community-add", "community-group", "community-ai", "community-profile"] },
-    { "id": "talk", "section": "module", "title": "トーク", "summary": "友達・グループ・AI とのチャット", "pages": ["talk", "talk-room", "talk-send", "talk-tidy", "talk-shelf", "talk-ai"] },
+    { "id": "community", "section": "module", "title": "コミュニティ", "summary": "友達・グループ・AI の一覧", "pages": ["community", "community-add", "community-group", "community-ai", "community-profile", "notices"] },
+    { "id": "talk", "section": "module", "title": "トーク", "summary": "友達・グループ・AI とのチャット", "pages": ["talk", "talk-room", "talk-send", "talk-tidy", "talk-shelf", "talk-ai", "notices"] },
 
     { "id": "app-account", "section": "app", "title": "アカウントとパスワード", "summary": "作り方、複数の切り替え、パスワード、AI 用のコード", "pages": ["account-why", "account-form", "account-mail", "account-switch", "account-password", "ai-login-auto", "ai-login-code", "ai-login-tips"] },
     { "id": "app-home", "section": "app", "title": "TOP 画面", "summary": "泡の見方と、使うモジュールの選び方", "pages": ["home", "modules"] },
@@ -262,7 +262,7 @@
       "image": "talk.webp",
       "body": "友達・グループ・AI とチャットができます。",
       "points": ["右下のボタンか、「コミュニティ」のプロフィールの「トーク」から始めます", "一覧で長く押す(PC は右クリック)と、既読を付けずに見る、上に固定、通知オフ、フォルダー、隠す、が選べます", "「Keepメモ」は自分だけに見える部屋です。文や写真を、あとで見返せるように置いておけます"],
-      "note": "新しいメッセージの通知は、アプリを開いている間だけ届きます。友達や AI は「コミュニティ」で追加します。"
+      "note": "通知の届き方は「知らせを受け取る」のページにあります。友達や AI は「コミュニティ」で追加します。"
     },
     "talk-room": {
       "title": "メッセージを使いこなす",
@@ -290,6 +290,23 @@
       "body": "流れていくと困るものは、トークごとに残せます。",
       "points": ["「ノート」には、持ちものや待ち合わせなどを書いておけます。いいねとコメントも付けられます", "「アルバム」には、写真と動画を元の画質のまま入れられます", "送られた写真・ファイル・リンクは、トークのメニューからまとめて見られます"],
       "note": "グループにあとから入った人も、それまでのメッセージとノートを読めます。"
+    },
+    "notices": {
+      "title": "知らせを受け取る",
+      "image": "notices.webp",
+      "body": "新しいメッセージや、友達の追加、グループの招待、リアクションを、端末の通知で受け取れます。",
+      "points": [
+        "Android は、アプリを閉じていても 15 分ほどおきに確かめて知らせます。PC は、アプリを開いている間(最小化していても)届きます",
+        "iPhone の Web 版は、アプリを開いている間だけ、画面の下に出ます",
+        "これまでの知らせは、TOP 画面の上のベルから見られます。押すと、その相手やトークが開きます",
+        "「トークの設定」で、メッセージ・リアクション・友達とグループの動きを、別々にオフにできます",
+        "つないだ AI の定期実行に下の文を頼むと、AI からも知らせてもらえます"
+      ],
+      "copy": {
+        "label": "AI の定期実行に送る文",
+        "text": "総合管理の知らせ(check_notifications)を確かめて、新しいメッセージや友達の追加、グループの招待があれば、短くまとめて教えてください。何も無ければ、何も知らせなくてかまいません。"
+      },
+      "note": "Android では、電池の状態によって、もっと遅れることがあります。届かないときは、端末の設定で「総合管理」の通知が許可されているか確かめてください。"
     },
     "talk-ai": {
       "title": "AI と話す",
