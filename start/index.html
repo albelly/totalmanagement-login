@@ -245,14 +245,17 @@ if (device) {
 }
 
 // ファイルの名前は版ごとに変わるので、開いたときに最新版の場所を読む
+// アプリの置き場は、このリポジトリの Releases(前の版は Supabase)。ほかの場所の URL は使わない
+const releases = 'https://github.com/albelly/totalmanagement-login/releases/download/';
 const files = 'https://ltrdjuduwtxqeljbfuqf.supabase.co/storage/v1/object/public/releases/';
 for (const [os, name, save] of [['android', 'Android 版', 'total-management.apk'], ['windows', 'Windows 版', 'total-management.zip']]) {
   const button = $(`[data-get=${os}]`), info = $(`[data-info=${os}]`);
   fetch(`${files}latest/${os}.json`, { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
     .then(({ build, url, size, updated_at }) => {
-      if (!String(url).startsWith(files)) throw new Error('url');
-      button.href = `${url}?download=${save}`;
+      const onGitHub = String(url).startsWith(releases);
+      if (!onGitHub && !String(url).startsWith(files)) throw new Error('url');
+      button.href = onGitHub ? url : `${url}?download=${save}`;
       button.removeAttribute('aria-disabled');
       button.textContent = `${name}をダウンロード`;
       const day = new Date(updated_at).toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
