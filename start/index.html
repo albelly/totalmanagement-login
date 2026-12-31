@@ -141,12 +141,18 @@ footer .btn:hover{background:var(--gold)}
     <p class="soft small">Windows 10・11(64 ビット)</p>
     <a class="btn" data-get="windows" aria-disabled="true">最新版を確認中…</a>
     <p class="soft small" data-info="windows"></p>
-    <ol>
+    <ol data-steps="setup">
+     <li>上のボタンでインストーラーをダウンロードし、終わったら開きます。</li>
+     <li>案内のとおりに「次へ」「インストール」と進めます。</li>
+     <li>「完了」を押すとアプリが開きます。次からは、スタートメニューの「総合管理」から開けます。</li>
+    </ol>
+    <ol data-steps="zip" hidden>
      <li>ダウンロードしたファイルを右クリックして「すべて展開」を選びます。</li>
      <li>展開したフォルダーの中の「total_management_app」を開きます。</li>
      <li>フォルダーは消さずに残しておきます。</li>
     </ol>
     <details><summary>「PC が保護されました」と出たとき</summary><p>個人で作ったアプリのため、確認の画面が出ます。「詳細情報」を押し、「実行」を選ぶと開きます。「スマート アプリ コントロール」に止められた場合は、設定を変えずに <a href="../app/">Web 版</a>を使ってください。</p></details>
+    <details><summary>やめるとき・前から使っているとき</summary><p>やめるときは、Windows の「設定」→「アプリ」→「インストールされているアプリ」で「総合管理」を選び、「アンインストール」を押します。書いた内容は消えません。フォルダーを展開して使っていた人も、上のインストーラーを入れれば同じ内容で続けられます。入れたあと、前のフォルダーは消して大丈夫です。</p></details>
    </article>
   </div>
  </div>
@@ -248,11 +254,15 @@ if (device) {
 // アプリの置き場は、このリポジトリの Releases(前の版は Supabase)。ほかの場所の URL は使わない
 const releases = 'https://github.com/albelly/totalmanagement-login/releases/download/';
 const files = 'https://ltrdjuduwtxqeljbfuqf.supabase.co/storage/v1/object/public/releases/';
+const latest = (name) => fetch(`${files}latest/${name}.json`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
 for (const [os, name, save] of [['android', 'Android 版', 'total-management.apk'], ['windows', 'Windows 版', 'total-management.zip']]) {
   const button = $(`[data-get=${os}]`), info = $(`[data-info=${os}]`);
-  fetch(`${files}latest/${os}.json`, { cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+  // Windows はインストーラーを配る。まだ置かれていない間だけ、前の形(zip)を案内する
+  (os === 'windows' ? latest('windows-setup').catch(() => latest('windows')) : latest(os))
     .then(({ build, url, size, updated_at }) => {
+      if (os === 'windows' && !/\.exe$/i.test(url)) {
+        for (const list of document.querySelectorAll('#way-windows [data-steps]')) list.hidden = list.dataset.steps !== 'zip';
+      }
       const onGitHub = String(url).startsWith(releases);
       if (!onGitHub && !String(url).startsWith(files)) throw new Error('url');
       button.href = onGitHub ? url : `${url}?download=${save}`;
